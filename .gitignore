@@ -1,0 +1,10 @@
+# Video outputs & media
+shorts_output/
+*.mp4
+*.mov
+*.srt
+
+# OS & temp
+.DS_Store
+__pycache__/
+*.pyc

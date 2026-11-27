@@ -1,0 +1,30 @@
+# YouTube Channel Agent Skills
+
+Bộ **17 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+
+## Thành phần
+
+### 1. Bộ 5 Skills tổng hợp từ NotebookLM (*Học xây kênh youtube*)
+- `yt-market` — Chọn thị trường (Vùng biển) & tuyến nội dung (Đàn cá) bằng dữ liệu định lượng.
+- `yt-audience` — Khoanh tệp khán giả, đặt tên kênh bằng "từ sống", tối ưu độ giống tiêu đề (`>= 0.20`).
+- `yt-hook60` — Tối ưu 60 giây đầu & 5 bản sửa hình ảnh dựa trên đường giữ chân thực tế.
+- `yt-publish` — Toán giờ đăng (sweep delay 12–13h), vệ sinh số liệu 48h đầu, vòng đời 4 pha.
+- `yt-diagnose` — Chẩn đoán phễu `Impressions → Traffic Source → CTR → Retention` & A/B testing.
+
+### 2. Bộ 11 Skills từ `jakeschincariol/youtube-agent-skill`
+`yt-audit`, `yt-chapters`, `yt-comment`, `yt-edit`, `yt-package`, `yt-plan`, `yt-retention`, `yt-script`, `yt-seo`, `yt-shorts`, `yt-viral` (kèm các tool Python 3 trong từng thư mục).
+
+### 3. Skill từ `ZeroPointRepo/youtube-skills`
+`youtube-full` — Lấy transcript, tìm kiếm video, duyệt kênh & playlist qua TranscriptAPI.
+
+---
+
+## Cài đặt trên máy khác
+
+```bash
+git clone <REPO_URL> youtube-skills
+mkdir -p .agents/skills
+cp -r youtube-skills/.agents/skills/* .agents/skills/
+```
+
+*(Tùy chọn: copy `voice.md` vào project hoặc `~/.claude/youtube/voice.md` để tùy chỉnh giọng điệu kênh).*
