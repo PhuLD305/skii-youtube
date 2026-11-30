@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **22 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **27 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -35,3 +35,10 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 ```
 
 *(Tùy chọn: copy `voice.md` vào project hoặc `~/.claude/youtube/voice.md` để tùy chỉnh giọng điệu kênh).*
+
+### 5. Skill chủ đề chuyên sâu (video dựa trên dữ kiện)
+`yt-research` — Nền chung: phân hạng nguồn A/B/C, sổ claims (`claims.py`: mọi số, năm, xếp hạng, trích dẫn phải có nguồn trước khi quay), biểu đồ video có ghi nguồn (`chart.py`, PNG hoặc MP4 động), bản quyền tư liệu, khai báo ảnh AI.
+`yt-history` — Video lịch sử: cấu trúc nhân quả, chính sử/dã sử/truyền thuyết, âm-dương lịch, Can Chi, TCN, niên hiệu, tránh sai niên đại, chủ đề nhạy cảm. Tool `timeline.py`.
+`yt-economics` — Video kinh tế: số liệu World Bank (`econ.py`), quy đổi lạm phát và tỷ giá đúng năm, PPP, CAGR, lỗi thường gặp, giới hạn khi nói về đầu tư.
+`yt-geography` — Video địa lý và mọi bản đồ: `geo.py` vẽ bản đồ theo góc nhìn Việt Nam (tự ghi Hoàng Sa, Trường Sa, Biển Đông; inset khi cần), khoảng cách, diện tích, phép chiếu, giấy phép dữ liệu bản đồ.
+`yt-science` — Video khoa học, công nghệ: `sci.py` kiểm bài gốc (DOI/arXiv/PubMed, bị rút, preprint, loại nghiên cứu), mức chắc chắn, rủi ro tương đối/tuyệt đối, thang đo, review công nghệ, chính sách y tế của YouTube.

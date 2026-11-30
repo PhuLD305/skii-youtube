@@ -10,6 +10,13 @@ description: >-
 Skill điều phối. Nó không có tool riêng; mỗi bước gọi tool của skill khác. Đọc `SKILL.md` của skill
 con **khi tới bước đó**, không nạp hết từ đầu. Đường dẫn tool tính từ `.agents/skills/`.
 
+## Trước khi quay
+
+Video dựa trên dữ kiện (lịch sử, kinh tế, địa lý, khoa học kỹ thuật): đọc `yt-research` và skill chủ
+đề (`yt-history`, `yt-economics`, `yt-geography`, `yt-science`) trước `yt-script`. Kịch bản, sổ
+claims, biểu đồ, bản đồ nằm trong `work/<slug>/` cùng file quay; `claims.py check` phải qua trước
+khi quay.
+
 ## Thư mục làm việc
 
 Mỗi video một thư mục `work/<slug>/` ở gốc project (đã nằm trong `.gitignore`). Mọi file của video
