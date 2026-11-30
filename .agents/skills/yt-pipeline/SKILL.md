@@ -1,9 +1,9 @@
 ---
 name: yt-pipeline
 description: >-
-  Thứ tự chạy các skill từ file quay thô đến video đã đăng (và Shorts cắt ra từ nó), file nào
-  truyền cho bước nào, và chỗ nào phải dừng hỏi người dùng. Dùng cho "làm video này từ đầu đến
-  đăng", "dựng rồi đăng giúp", "xử lý file quay này", hoặc khi một yêu cầu chạm từ 3 skill trở lên.
+  Thứ tự chạy các skill cho cả một video, từ ý tưởng hoặc file quay thô tới đã đăng (và Shorts), file
+  truyền giữa các bước, 3 chỗ dừng hỏi người dùng. Dùng cho "làm video này từ đầu đến cuối", "dựng rồi
+  đăng giúp", hoặc yêu cầu chạm từ 3 skill trở lên. / End-to-end orchestration.
 ---
 # yt-pipeline
 
@@ -68,6 +68,21 @@ Vì sao thứ tự này:
   `joined.vi.srt` vẫn khớp `final.mp4`.
 - `loudnorm` luôn là bước âm thanh cuối, sau nhạc.
 - Bước 2 dùng `small` cho nhanh (chỉ cần biết chỗ lặng), bước 6 dùng `turbo` (thành caption công khai).
+
+## Video dựng từ ảnh AI và giọng đọc (không có file quay)
+
+| # | Việc | Skill | Ra |
+|---|---|---|---|
+| A1 | Kịch bản có `[ON SCREEN]` | `yt-script` (+ `yt-research`, skill chủ đề) | `script.md` |
+| A2 | Kịch bản cho giọng AI | `yt-voice prep script.md` | `script.tts.txt` |
+| A3 | Thu âm hoặc tạo giọng TTS, làm sạch | `yt-voice analyze` → `clean` | `voice.clean.wav` |
+| A4 | Timecode lời đọc | `yt-transcribe voice.clean.wav --prompt "..."` | `voice.clean.vi.srt` |
+| A5 | Prompt từng cảnh, tạo hình | `yt-style scenes` → Google Flow / tool cá nhân | `images/01.png`... |
+| A6 | Biểu đồ, bản đồ | `chart.py`, `geo.py` → `images/NN_chart.png`, `NN_map.png` | |
+| ⏸ | **Dừng 1** | duyệt phong cách + vài ảnh mẫu trước khi tạo cả bộ | |
+| A7 | Dựng | `yt-assemble plan` → `check` → `render --fast` (nháp) → `render` | `final.mp4` |
+| A8 | Thumbnail | `yt-package` (chữ) → `yt-thumbnail make` → `check --vs` | `thumb.jpg` |
+| | tiếp tục như bước 8-14 ở trên (chapters, SEO, giờ đăng, dịch, `yt-policy`, upload) | | |
 
 ## Shorts từ cùng video
 

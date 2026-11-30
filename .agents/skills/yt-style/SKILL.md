@@ -1,10 +1,10 @@
 ---
 name: yt-style
 description: >-
-  Thư viện 300 phong cách hình ảnh/video (TungDV AutoFlow & AutoMuse) và cách viết prompt chuẩn cho
-  Google Flow (Imagen ảnh, Veo video) hoặc tool cá nhân: chọn phong cách theo chủ đề, ghép prompt
-  cho từng cảnh từ kịch bản, giữ nhân vật nhất quán. Dùng khi cần "phong cách hình ảnh", "prompt
-  ảnh", "prompt video", "tạo hình cho từng cảnh", "chọn style", hoặc trước khi tạo hình bằng AI.
+  Thư viện 300 phong cách hình ảnh/video (TungDV AutoFlow & AutoMuse) và prompt chuẩn cho Google Flow
+  (Imagen, Veo) hoặc tool cá nhân: chọn phong cách theo chủ đề, ghép prompt từng cảnh từ kịch bản, giữ
+  nhân vật nhất quán. Dùng cho "phong cách hình ảnh", "prompt ảnh/video", "tạo hình cho từng cảnh".
+  Ghép ảnh thành video: yt-assemble. / Visual styles and image/video prompts.
 ---
 # yt-style
 

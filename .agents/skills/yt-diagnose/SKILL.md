@@ -1,10 +1,10 @@
 ---
 name: yt-diagnose
 description: >-
-  Chẩn đoán phễu hiệu suất video YouTube bằng thứ tự đọc nghiêm ngặt
-  Impressions → Traffic Source → CTR → Retention. Dùng khi "tại sao video ít
-  view", "đọc analytics giúp tôi", "video nào cần sửa", "so sánh video",
-  hoặc khi cần A/B test.
+  Chẩn đoán vì sao MỘT video ít view theo phễu Impressions → Nguồn traffic → CTR → Retention, và A/B
+  test. Dùng khi "tại sao video ít view", "đọc analytics giúp tôi", "video nào cần sửa". Lấy số tự
+  động: yt-analytics. Video bị bỏ ở phút nào: yt-retention. Cả kênh: yt-audit. / Diagnose one video's
+  funnel.
 ---
 
 # yt-diagnose — Chẩn Đoán Phễu & Thử Nghiệm

@@ -16,20 +16,12 @@ Read, do not scrape: this only touches public pages, never a logged-in session. 
 you own or have a licence for. A transcript of someone else's video is for reading and research.
 """
 import glob, json, os, re, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 
 def ytdlp_cmd():
-    if shutil.which("yt-dlp"):
-        return ["yt-dlp"]
-    if shutil.which("uvx"):
-        # [default] pulls in certifi; plain `uvx yt-dlp` fails with CERTIFICATE_VERIFY_FAILED on
-        # python.org builds of Python, which ship without CA certificates
-        return ["uvx", "--from", "yt-dlp[default]", "yt-dlp"]
-    try:
-        import yt_dlp  # noqa: F401
-        return [sys.executable, "-m", "yt_dlp"]
-    except ImportError:
-        sys.exit("yt-dlp not found. Install it:  brew install yt-dlp   (or: pip install yt-dlp)")
+    return Y.ytdlp()
 
 
 def run(args, capture=False):

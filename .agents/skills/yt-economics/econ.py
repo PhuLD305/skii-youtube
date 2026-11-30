@@ -18,6 +18,8 @@ The World Bank revises its data. Every summary prints the database's last-update
 "World Bank WDI, truy cập <ngày>" in the claims ledger, not just "World Bank".
 """
 import argparse, csv, hashlib, json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 API = "https://api.worldbank.org/v2"
 CACHE = os.path.expanduser("~/.cache/yt-skills/wb")
@@ -59,20 +61,7 @@ NAMES_VI = {
 
 
 def http_get(url, timeout=40):
-    """urllib first; python.org builds on macOS often lack CA certificates, so fall back to curl."""
-    import ssl, subprocess
-    req = urllib.request.Request(url, headers={"User-Agent": "yt-skills/1.0 (YouTube research tools)"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read().decode("utf-8")
-    except urllib.error.URLError as e:
-        if not isinstance(getattr(e, "reason", None), ssl.SSLError):
-            raise
-    r = subprocess.run(["curl", "-sfL", "--max-time", str(timeout), "-A", "yt-skills/1.0", url],
-                       capture_output=True)
-    if r.returncode:
-        raise RuntimeError(f"curl exit {r.returncode} for {url}")
-    return r.stdout.decode("utf-8")
+    return Y.http_get(url, timeout)
 
 
 def get(url, refresh=False):

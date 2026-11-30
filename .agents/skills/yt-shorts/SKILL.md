@@ -1,9 +1,9 @@
 ---
 name: yt-shorts
 description: >-
-  Find the Shorts hiding inside a long video and write them, using the
-  transcript to pick self-contained moments. Use for "cut this into shorts",
-  "clip this", "repurpose this video", "what should I clip".
+  Tìm các đoạn trong một video DÀI có thể đứng riêng thành Shorts, viết câu mở mới, và cắt file dọc
+  9:16. Dùng cho "cắt thành shorts", "clip video này", "tái sử dụng video dài". Làm Short mới từ
+  ảnh/giọng đọc: yt-assemble --size 1080x1920. / Shorts from a long video.
 ---
 
 # yt-shorts
@@ -48,5 +48,5 @@ Show the user the planned list (`--dry-run`) before cutting, and check the first
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

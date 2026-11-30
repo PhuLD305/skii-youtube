@@ -1,10 +1,9 @@
 ---
 name: yt-package
 description: >-
-  Write and lint the title and thumbnail for a YouTube video as one pairing,
-  checking truncation, duplication and vagueness before publish. Use for
-  "title ideas", "what should I call this", "thumbnail text", "my CTR is
-  bad", packaging, or any request to rename or repackage an existing video.
+  Viết và kiểm tiêu đề + chữ trên thumbnail như MỘT cặp cho một video: bị cắt chữ, trùng lặp, mơ hồ.
+  Dùng cho "ý tưởng tiêu đề", "đặt tên video", "chữ trên thumbnail", "CTR thấp". Dựng ảnh thumbnail:
+  yt-thumbnail. Mô tả và tag: yt-seo. / Title + thumbnail text as one unit.
 ---
 
 # yt-package
@@ -19,7 +18,7 @@ python3 title.py titles.txt            # one per line, ranked
 
 ## Before you write
 
-1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root (the workspace root, next to `channel.md`); also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
@@ -52,5 +51,5 @@ whether the thumbnail repeats the title. Vietnamese syllables count as words on 
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

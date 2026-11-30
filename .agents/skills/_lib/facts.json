@@ -1,0 +1,369 @@
+[
+ {
+  "id": "ypp-current",
+  "fact": "YPP đầy đủ: 1.000 sub + 4.000 giờ xem công khai/12 tháng hoặc 10 triệu view Shorts/90 ngày",
+  "source": "https://support.google.com/youtube/answer/72851",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-policy/SKILL.md",
+    "4.000 giờ xem"
+   ],
+   [
+    "yt-analytics/analytics.py",
+    "YPP_NOW"
+   ],
+   [
+    "yt-policy/policy.py",
+    "4.000 public watch hours"
+   ]
+  ]
+ },
+ {
+  "id": "ypp-2027",
+  "fact": "Từ 1/2/2027 kênh đăng ký YPP mới cần 8.000 giờ hoặc 20 triệu view Shorts",
+  "source": "https://9to5google.com/2026/08/10/youtube-premium-lite-expansion-monetization-changes/",
+  "verified": "2026-12-01",
+  "review_days": 60,
+  "where": [
+   [
+    "yt-policy/SKILL.md",
+    "8.000 giờ"
+   ],
+   [
+    "yt-analytics/analytics.py",
+    "YPP_2027"
+   ],
+   [
+    "yt-analytics/SKILL.md",
+    "8.000 giờ"
+   ]
+  ]
+ },
+ {
+  "id": "ypp-expanded",
+  "fact": "Mức mở rộng: 500 sub + 3 video công khai/90 ngày + 3.000 giờ hoặc 3 triệu view Shorts",
+  "source": "https://support.google.com/youtube/answer/13429240",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-policy/SKILL.md",
+    "500 sub"
+   ],
+   [
+    "yt-analytics/analytics.py",
+    "YPP_EXPANDED"
+   ]
+  ]
+ },
+ {
+  "id": "upload-quota",
+  "fact": "videos.insert tốn khoảng 100 đơn vị quota (trước đây ~1.600); 10.000 đơn vị/ngày",
+  "source": "https://developers.google.com/youtube/data/revision_history",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-upload/SKILL.md",
+    "khoảng 100"
+   ],
+   [
+    "yt-upload/upload.py",
+    "upload costs ~100"
+   ]
+  ]
+ },
+ {
+  "id": "analytics-no-ctr",
+  "fact": "Analytics API không có impressions/CTR; chỉ Reporting API (channel_reach_basic_a1, channel_reach_combined_a1)",
+  "source": "https://developers.google.com/youtube/reporting/v1/reports/channel_reports",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-analytics/analytics.py",
+    "channel_reach_basic_a1"
+   ],
+   [
+    "yt-analytics/SKILL.md",
+    "Reporting API"
+   ]
+  ]
+ },
+ {
+  "id": "analytics-lag",
+  "fact": "Dữ liệu Analytics API trễ 2-3 ngày",
+  "source": "https://support.google.com/youtube/answer/6085583",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-analytics/SKILL.md",
+    "trễ 2-3 ngày"
+   ]
+  ]
+ },
+ {
+  "id": "ai-disclosure-api",
+  "fact": "Khai báo nội dung AI qua status.containsSyntheticMedia (videos.insert/update, từ 30/10/2024)",
+  "source": "https://developers.google.com/youtube/data/revision_history",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-upload/upload.py",
+    "containsSyntheticMedia"
+   ],
+   [
+    "yt-policy/SKILL.md",
+    "containsSyntheticMedia"
+   ]
+  ]
+ },
+ {
+  "id": "ai-disclosure-policy",
+  "fact": "Bắt buộc khai báo nội dung AI/chỉnh sửa trông như thật; không bắt buộc với hoạt hình, rõ ràng không thật",
+  "source": "https://support.google.com/youtube/answer/14328491",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-policy/SKILL.md",
+    "trông như thật"
+   ],
+   [
+    "yt-research/SKILL.md",
+    "trông như thật"
+   ]
+  ]
+ },
+ {
+  "id": "paid-promotion-api",
+  "fact": "paidProductPlacementDetails.hasPaidProductPlacement (không còn mặc định false)",
+  "source": "https://developers.google.com/youtube/data/revision_history",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-upload/upload.py",
+    "hasPaidProductPlacement"
+   ]
+  ]
+ },
+ {
+  "id": "inauthentic-content",
+  "fact": "Chính sách 'repetitious content' đổi tên 'inauthentic content' ngày 15/7/2025",
+  "source": "https://support.google.com/youtube/answer/1311392",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-research/SKILL.md",
+    "15/7/2025"
+   ],
+   [
+    "yt-policy/SKILL.md",
+    "inauthentic"
+   ]
+  ]
+ },
+ {
+  "id": "hashtags-60",
+  "fact": "Video có hơn 60 hashtag thì YouTube bỏ qua tất cả",
+  "source": "https://support.google.com/youtube/answer/6390658",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-policy/policy.py",
+    "over 60"
+   ]
+  ]
+ },
+ {
+  "id": "strikes",
+  "fact": "Lần đầu: cảnh cáo; gậy 1 khóa 1 tuần, gậy 2 khóa 2 tuần, 3 gậy/90 ngày xóa kênh",
+  "source": "https://support.google.com/youtube/answer/2802032",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-policy/SKILL.md",
+    "3 gậy trong 90 ngày"
+   ]
+  ]
+ },
+ {
+  "id": "multi-audio-api",
+  "fact": "Track âm thanh nhiều ngôn ngữ không thêm được qua Data API, chỉ trong Studio",
+  "source": "https://developers.google.com/youtube/v3/docs/videos",
+  "verified": "2026-12-01",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-localize/SKILL.md",
+    "API không hỗ trợ"
+   ],
+   [
+    "yt-localize/localize.py",
+    "API không hỗ trợ"
+   ]
+  ]
+ },
+ {
+  "id": "vn-34-provinces",
+  "fact": "Từ 1/7/2025 Việt Nam có 34 tỉnh/thành, bỏ cấp huyện (Nghị quyết 202/2025/QH15)",
+  "source": "https://en.wikipedia.org/wiki/Th%C3%A1i_B%C3%ACnh",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-history/SKILL.md",
+    "202/2025/QH15"
+   ],
+   [
+    "yt-geography/SKILL.md",
+    "202/2025/QH15"
+   ]
+  ]
+ },
+ {
+  "id": "vn-nso",
+  "fact": "Cơ quan thống kê: Cục Thống kê - Bộ Tài chính (nso.gov.vn), trước đây Tổng cục Thống kê",
+  "source": "https://www.nso.gov.vn/en/homepage/",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-economics/SKILL.md",
+    "nso.gov.vn"
+   ],
+   [
+    "yt-economics/econ.py",
+    "nso.gov.vn"
+   ]
+  ]
+ },
+ {
+  "id": "vn-map-fine",
+  "fact": "Grab bị phạt 60 triệu đồng (2023) vì bản đồ ghi sai chủ quyền biển đảo",
+  "source": "https://e.vnexpress.net/news/news/grab-fined-for-using-map-violating-vietnam-s-sovereignty-4593592.html",
+  "verified": "2026-12-01",
+  "review_days": 730,
+  "where": [
+   [
+    "yt-geography/SKILL.md",
+    "60 triệu đồng"
+   ]
+  ]
+ },
+ {
+  "id": "natural-earth-vnm",
+  "fact": "Natural Earth có bộ ranh giới góc nhìn Việt Nam ne_10m_admin_0_countries_vnm",
+  "source": "https://github.com/nvkelso/natural-earth-vector/tree/master/geojson",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-geography/geo.py",
+    "ne_10m_admin_0_countries_vnm"
+   ]
+  ]
+ },
+ {
+  "id": "gallica-commercial",
+  "fact": "Gallica: tái sử dụng thương mại phải trả phí và xin giấy phép",
+  "source": "https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica",
+  "verified": "2026-12-01",
+  "review_days": 730,
+  "where": [
+   [
+    "yt-history/SKILL.md",
+    "Gallica"
+   ]
+  ]
+ },
+ {
+  "id": "gadm-noncommercial",
+  "fact": "GADM chỉ miễn phí cho mục đích phi thương mại",
+  "source": "https://gadm.org/license.html",
+  "verified": "2026-12-01",
+  "review_days": 730,
+  "where": [
+   [
+    "yt-geography/SKILL.md",
+    "GADM"
+   ]
+  ]
+ },
+ {
+  "id": "tpcn-disclaimer",
+  "fact": "Quảng cáo thực phẩm bảo vệ sức khỏe phải có câu 'Thực phẩm này không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh' (Nghị định 15/2018/NĐ-CP)",
+  "source": "Nghị định 15/2018/NĐ-CP Điều 27 khoản 3 (bản dịch tiếng Anh; dự thảo sửa đổi 5/2025 có thể đổi điều khoản)",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-science/SKILL.md",
+    "không phải là thuốc"
+   ],
+   [
+    "yt-policy/policy.py",
+    "SUPP_DISCLAIMER"
+   ]
+  ]
+ },
+ {
+  "id": "securities-advice-licence",
+  "fact": "Tư vấn đầu tư chứng khoán là nghiệp vụ cần giấy phép (Luật Chứng khoán 2019)",
+  "source": "Luật Chứng khoán 54/2019/QH14 Điều 72: tư vấn đầu tư chứng khoán là nghiệp vụ của công ty chứng khoán",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-economics/SKILL.md",
+    "Luật Chứng khoán 2019"
+   ],
+   [
+    "yt-policy/policy.py",
+    "Luật Chứng khoán 2019"
+   ]
+  ]
+ },
+ {
+  "id": "cybersecurity-history",
+  "fact": "Luật An ninh mạng 2018 cấm nội dung xuyên tạc lịch sử",
+  "source": "Luật An ninh mạng 24/2018/QH14 Điều 16 (US State Dept. Human Rights Report trích dẫn)",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-history/SKILL.md",
+    "Luật An ninh mạng 2018"
+   ]
+  ]
+ },
+ {
+  "id": "thumbnail-limits",
+  "fact": "Thumbnail: JPEG/PNG qua API, ≤ 50 MB, rộng ≥ 640px, YouTube khuyên 3840x2160; kênh phải xác minh",
+  "source": "https://developers.google.com/youtube/v3/docs/thumbnails/set ; https://support.google.com/youtube/answer/72431",
+  "verified": "2026-12-01",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-thumbnail/thumb.py",
+    "MAX_MB = 50"
+   ],
+   [
+    "yt-upload/upload.py",
+    "50 MB"
+   ],
+   [
+    "yt-thumbnail/SKILL.md",
+    "50 MB"
+   ]
+  ]
+ }
+]

@@ -1,11 +1,10 @@
 ---
 name: yt-analytics
 description: >-
-  Kéo số liệu kênh của chính người dùng qua YouTube Analytics API và Reporting API: tổng kênh so với
-  kỳ trước, từng video (view, giờ xem, AVD%, sub, nguồn traffic, thiết bị), đường giữ chân cho
-  yt-retention, impressions và CTR theo nguồn, tiến độ điều kiện kiếm tiền (YPP). Dùng cho "số liệu
-  kênh", "video này thế nào", "CTR bao nhiêu", "impressions", "bao giờ bật kiếm tiền", hoặc khi
-  yt-diagnose / yt-publish / yt-retention cần số thật thay vì số chép tay.
+  Số liệu kênh CỦA CHÍNH người dùng qua YouTube Analytics và Reporting API: view, giờ xem, AVD%, sub,
+  nguồn traffic, retention, impressions, CTR, tiến độ kiếm tiền (YPP). Dùng cho "số liệu kênh tôi",
+  "CTR bao nhiêu", "impressions", "bao giờ đủ điều kiện kiếm tiền". Đọc và chẩn đoán số: yt-diagnose.
+  Kênh người khác: yt-competitor. / Own-channel analytics.
 ---
 # yt-analytics
 

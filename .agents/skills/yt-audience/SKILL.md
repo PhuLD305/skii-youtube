@@ -1,9 +1,10 @@
 ---
 name: yt-audience
 description: >-
-  Khoanh tệp khán giả, đặt tên kênh, và tối ưu độ giống tiêu đề để video được
-  đề xuất cạnh đối thủ. Dùng khi "đặt tên kênh", "tiêu đề video mới", "tối ưu
-  packaging", "tại sao video không được đề xuất", hoặc khi Suggested traffic < 50%.
+  Khoanh tệp khán giả, đặt tên kênh, và chọn từ ngữ tiêu đề giống các video đối thủ để được đề xuất
+  cạnh họ. Dùng khi "đặt tên kênh", "khán giả của tôi là ai", "tại sao video không được đề xuất", hoặc
+  khi Suggested traffic < 50%. Viết tiêu đề + thumbnail cho một video: yt-package. / Audience, channel
+  name, title similarity.
 ---
 
 # yt-audience — Khoanh Tệp & Độ Giống Tiêu Đề

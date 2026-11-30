@@ -1,10 +1,10 @@
 ---
 name: yt-geography
 description: >-
-  Làm video địa lý và mọi video cần bản đồ: vẽ bản đồ đúng chủ quyền Việt Nam (Hoàng Sa, Trường
-  Sa, Biển Đông), phép chiếu và so sánh diện tích, khoảng cách đường chim bay, tên địa danh, nguồn
-  dữ liệu bản đồ và giấy phép, kể chuyện "vì sao nơi này ở đây". Dùng khi video về quốc gia, vùng,
-  sông núi, khí hậu, dân cư, biên giới, eo biển, tuyến đường, hoặc bất kỳ video nào có bản đồ.
+  Nội dung video địa lý và MỌI bản đồ: vẽ bản đồ đúng chủ quyền Việt Nam (Hoàng Sa, Trường Sa, Biển
+  Đông), phép chiếu, diện tích, khoảng cách, địa danh, giấy phép dữ liệu bản đồ. Dùng khi video về
+  quốc gia, vùng, sông núi, khí hậu, biên giới, tuyến đường, hoặc bất kỳ video nào cần bản đồ. /
+  Geography and maps.
 ---
 # yt-geography
 

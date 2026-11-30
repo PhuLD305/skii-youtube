@@ -1,9 +1,9 @@
 ---
 name: yt-hook60
 description: >-
-  Tối ưu 60 giây đầu tiên của video YouTube dựa trên dữ liệu giữ chân thực tế
-  và 5 bản sửa hình ảnh đã đo lường. Dùng khi "tại sao người xem bỏ đi nhanh",
-  "tỷ lệ giữ chân thấp", "viết hook", "sửa intro", hoặc khi retention < 30%.
+  Sửa 60 giây đầu của video dựa trên dữ liệu giữ chân và 5 cách sửa hình ảnh đã đo. Dùng khi "người
+  xem bỏ đi ngay từ đầu", "sửa intro", "retention 30 giây đầu thấp". Viết hook cho kịch bản mới:
+  yt-script. Đọc cả đường retention: yt-retention. / Fix the first 60 seconds.
 ---
 
 # yt-hook60 — Hook 60 Giây & 5 Việc Sửa Ở Hình

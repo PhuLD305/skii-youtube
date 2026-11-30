@@ -26,6 +26,8 @@ keeps its own read-only token in token_analytics.json. Needs google-api-python-c
 google-auth-oauthlib; if missing and `uv` exists, the script re-runs itself with them.
 """
 import argparse, csv, datetime as dt, glob, io, json, os, shutil, statistics, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 CONF = os.path.expanduser(os.environ.get("YT_UPLOAD_DIR", "~/.config/yt-upload"))
 SECRET = os.path.join(CONF, "client_secret.json")
@@ -55,17 +57,8 @@ YPP_EXPANDED = {"subs": 500, "hours": 3000, "shorts": 3_000_000, "uploads90": 3}
 # ---------------------------------------------------------------- setup
 
 def ensure_libs():
-    try:
-        import googleapiclient, google_auth_oauthlib  # noqa: F401
-        return
-    except ImportError:
-        pass
-    if os.environ.get("YT_ANALYTICS_VIA_UV") or not shutil.which("uv"):
-        sys.exit("Missing libraries: pip install google-api-python-client google-auth-oauthlib")
-    env = dict(os.environ, YT_ANALYTICS_VIA_UV="1")
-    sys.exit(subprocess.call([shutil.which("uv"), "run", "--quiet", "--no-project", "--python", "3.12",
-                              "--with", "google-api-python-client", "--with", "google-auth-oauthlib",
-                              "python", os.path.abspath(__file__)] + sys.argv[1:], env=env))
+    Y.ensure(["google-api-python-client", "google-auth-oauthlib"], __file__,
+             modules=["googleapiclient", "google_auth_oauthlib"])
 
 
 def creds(interactive=False):

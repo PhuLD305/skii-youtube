@@ -1,10 +1,9 @@
 ---
 name: yt-retention
 description: >-
-  Read a YouTube Studio audience-retention export and find where viewers
-  actually leave, then say what to change. Use for "why do people stop
-  watching", "my retention is bad", a pasted retention chart or CSV, or "fix
-  my pacing".
+  Đọc đường giữ chân (retention) của một video, chỉ ra người xem bỏ đi ở giây nào và lúc đó đang nói
+  gì, nên sửa gì. Dùng cho "người xem bỏ ở đâu", "retention thấp", một file CSV retention, "sửa nhịp".
+  Lấy CSV tự động: yt-analytics. / Read a retention curve.
 ---
 
 # yt-retention
@@ -37,5 +36,5 @@ is packaging - send them to `/yt-package`.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

@@ -1,10 +1,10 @@
 ---
 name: yt-history
 description: >-
-  Làm video lịch sử (Việt Nam và thế giới): chọn câu hỏi, cấu trúc kể chuyện nhân quả, phân biệt
-  chính sử / dã sử / truyền thuyết, ngày tháng âm-dương, năm Can Chi, TCN, tên người tên đất, tránh
-  sai niên đại, tư liệu ảnh và bản quyền, chủ đề nhạy cảm. Dùng khi kịch bản, ý tưởng hay câu hỏi
-  là về lịch sử, triều đại, chiến tranh, nhân vật, sự kiện, "ngày này năm xưa".
+  Nội dung video lịch sử: câu hỏi và cấu trúc nhân quả, chính sử/dã sử/truyền thuyết, âm-dương lịch,
+  Can Chi, TCN, niên hiệu, tránh sai niên đại, tư liệu ảnh, chủ đề nhạy cảm. Dùng khi video về triều
+  đại, chiến tranh, trận đánh, khởi nghĩa, nhân vật lịch sử, sự kiện năm xưa, "ngày này năm xưa". /
+  History video content.
 ---
 # yt-history
 

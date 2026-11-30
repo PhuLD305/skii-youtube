@@ -1,10 +1,9 @@
 ---
 name: yt-localize
 description: >-
-  Đưa video ra ngôn ngữ khác: dịch phụ đề giữ nguyên timecode, dịch tiêu đề và mô tả giữ chương,
-  link, hashtag, kiểm tra tốc độ đọc và độ dài dòng, gắn vào meta.json để yt-upload gửi cùng video,
-  kiểm tra track lồng tiếng. Dùng cho "dịch video sang tiếng Anh", "phụ đề tiếng Anh", "đa ngôn ngữ",
-  "tiêu đề tiếng Anh", "lồng tiếng", "đưa kênh ra quốc tế".
+  Đưa video ra ngôn ngữ khác: dịch phụ đề giữ timecode, dịch tiêu đề/mô tả giữ chương và link, kiểm
+  tốc độ đọc, kiểm track lồng tiếng. Dùng cho "dịch video sang tiếng Anh", "phụ đề tiếng Anh", "đa
+  ngôn ngữ", "lồng tiếng". / Translate subtitles, titles, descriptions.
 ---
 # yt-localize
 

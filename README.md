@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **32 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **35 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -34,7 +34,7 @@ mkdir -p .agents/skills
 cp -r youtube-skills/.agents/skills/* .agents/skills/
 ```
 
-*(Tùy chọn: copy `voice.md` vào project hoặc `~/.claude/youtube/voice.md` để tùy chỉnh giọng điệu kênh).*
+*(Tùy chọn: điền `voice.md` và `channel.md` ở thư mục gốc project; mọi skill viết nội dung đọc hai file này trước).*
 
 ### 5. Skill chủ đề chuyên sâu (video dựa trên dữ kiện)
 `yt-research` — Nền chung: phân hạng nguồn A/B/C, sổ claims (`claims.py`: mọi số, năm, xếp hạng, trích dẫn phải có nguồn trước khi quay), biểu đồ video có ghi nguồn (`chart.py`, PNG hoặc MP4 động), bản quyền tư liệu, khai báo ảnh AI.
@@ -54,3 +54,13 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 `yt-localize` — Dịch phụ đề giữ timecode, dịch tiêu đề/mô tả giữ chương và link, kiểm tốc độ đọc, gắn vào `meta.json` để `yt-upload` gửi cùng video; kiểm track lồng tiếng.
 `yt-policy` — Kiểm tra trước khi đăng: khai báo AI, quảng cáo trả phí, nội dung trẻ em, bản quyền nhạc/hình, phù hợp quảng cáo, y tế/tài chính, quy định Việt Nam (Biển Đông, TPCN, tư vấn đầu tư), điều kiện YPP. BLOCK thì không đăng.
 `yt-upload` giờ gửi thêm khai báo AI (`ai_content`), quảng cáo trả phí, tiêu đề/mô tả đa ngôn ngữ và phụ đề nhiều ngôn ngữ.
+
+### 9. Dựng video từ ảnh AI
+`yt-voice` — Kiểm và làm sạch file thu âm (lọc ồn theo nền đo được, cổng tiếng ồn, nén, -16 LUFS); chuẩn bị kịch bản cho TTS tiếng Việt (số, ngày, đơn vị, viết tắt thành chữ).
+`yt-assemble` — Dựng video từ giọng đọc và cảnh (ảnh AI, clip Veo, biểu đồ, bản đồ): cắt cảnh ở chỗ ngừng câu, zoom/lướt trên ảnh, nhạc nền tự nhỏ khi có lời, -14 LUFS, bản ngang và dọc, có cache để chỉ dựng lại cảnh đã sửa.
+`yt-thumbnail` — Dựng thumbnail 16:9 chữ tiếng Việt (Be Vietnam Pro), bản A/B/C cho Test & Compare, xem thử ở cỡ điện thoại/cột đề xuất và lẫn giữa thumbnail đối thủ.
+
+## Bảo trì
+- `.agents/skills/_lib/ytskills.py` — code dùng chung (tải web khi Python thiếu chứng chỉ SSL, tự cài thư viện qua `uv`, tìm yt-dlp, ffprobe).
+- `python3 tests/route_check.py` — kiểm tra mô tả skill: 45 câu yêu cầu mẫu có trỏ đúng skill không (đo bằng từ ngữ, là điều kiện cần chứ chưa đủ). `--overlap` liệt kê các cặp skill mô tả giống nhau.
+- `python3 tests/facts_check.py` — các thông tin dễ thay đổi (điều kiện YPP, quota API, chính sách AI, quy định Việt Nam...) trong `_lib/facts.json`: mục nào quá hạn kiểm lại, chưa có nguồn, hoặc chữ trong skill đã bị sửa. Kiểm lại xong: `--verified <id>`.

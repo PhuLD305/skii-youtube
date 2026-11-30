@@ -1,10 +1,10 @@
 ---
 name: yt-research
 description: >-
-  Nghiên cứu và kiểm chứng cho video dựa trên dữ kiện: phân hạng nguồn, sổ claims (mọi con số,
-  năm, "lớn nhất", trích dẫn phải có nguồn trước khi quay), biểu đồ có ghi nguồn, khối "Nguồn" cho
-  mô tả. Dùng cho mọi video lịch sử, kinh tế, địa lý, khoa học kỹ thuật, hoặc khi có "kiểm tra số
-  liệu", "nguồn ở đâu", "vẽ biểu đồ", "fact-check kịch bản".
+  Nghiên cứu và kiểm chứng cho video dựa trên dữ kiện: phân hạng nguồn, sổ claims (mọi số, năm, xếp
+  hạng, trích dẫn phải có nguồn trước khi quay), biểu đồ có ghi nguồn, bản quyền tư liệu, khối Nguồn
+  cho mô tả. Dùng cho "kiểm tra số liệu", "nguồn ở đâu", "vẽ biểu đồ", "fact-check kịch bản", và mọi
+  video lịch sử/kinh tế/địa lý/khoa học. / Sourcing, claims ledger, charts.
 ---
 # yt-research
 

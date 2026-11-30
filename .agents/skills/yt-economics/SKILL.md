@@ -1,10 +1,10 @@
 ---
 name: yt-economics
 description: >-
-  Làm video kinh tế: lấy số liệu World Bank, quy đổi theo lạm phát và tỷ giá đúng năm, GDP danh
-  nghĩa/thực/PPP/bình quân đầu người, tăng trưởng kép, biểu đồ không gây hiểu nhầm, kể chuyện bằng
-  cơ chế và động lực, giới hạn khi nói về đầu tư. Dùng khi video về GDP, lạm phát, tỷ giá, giá cả,
-  thương mại, FDI, việc làm, bất động sản, chứng khoán, "vì sao nước X giàu/nghèo".
+  Nội dung video kinh tế: số liệu World Bank, quy đổi lạm phát và tỷ giá đúng năm, GDP danh
+  nghĩa/thực/PPP, tăng trưởng kép, biểu đồ không gây hiểu nhầm, giới hạn khi nói về đầu tư. Dùng khi
+  video về GDP, lạm phát, tỷ giá, giá cả, thương mại, FDI, chứng khoán, bất động sản. / Economics
+  video content and data.
 ---
 # yt-economics
 

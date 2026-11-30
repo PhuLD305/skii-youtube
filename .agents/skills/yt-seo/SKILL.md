@@ -1,9 +1,9 @@
 ---
 name: yt-seo
 description: >-
-  Write the description, tags and search-facing text for a YouTube video,
-  aimed at the query a real person types. Use for "write my description",
-  "tags", "SEO", "help this video get found", "nobody is finding this".
+  Viết mô tả, tag và phần chữ cho tìm kiếm của một video, nhắm đúng câu người ta gõ. Dùng cho "viết mô
+  tả", "tag", "SEO", "không ai tìm thấy video". Tiêu đề và thumbnail: yt-package. Dịch mô tả:
+  yt-localize. / Description, tags, search.
 ---
 
 # yt-seo
@@ -13,7 +13,7 @@ For a video aimed at the subscriber feed, say so and spend the effort on `/yt-pa
 
 ## Before you write
 
-1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root (the workspace root, next to `channel.md`); also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
@@ -43,5 +43,5 @@ problem is the title, not the description.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

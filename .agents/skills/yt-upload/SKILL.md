@@ -1,9 +1,10 @@
 ---
 name: yt-upload
 description: >-
-  Đăng video lên kênh YouTube của chính người dùng qua YouTube Data API v3: tiêu đề, mô tả, tag,
-  chế độ riêng tư, hẹn giờ đăng, thumbnail, phụ đề .srt, playlist; xem trạng thái xử lý. Dùng cho
-  "đăng video này lên YouTube", "upload", "hẹn giờ đăng", "đổi thumbnail", "thêm phụ đề cho video".
+  Đăng video lên kênh của chính người dùng qua YouTube Data API: tiêu đề, mô tả, tag, riêng tư, hẹn
+  giờ, thumbnail, phụ đề, playlist, khai báo AI, quảng cáo trả phí, tiêu đề đa ngôn ngữ; xem trạng
+  thái. Dùng cho "đăng video lên YouTube", "upload", "hẹn giờ đăng", "đổi thumbnail". Chọn giờ đăng:
+  yt-publish. Kiểm trước khi đăng: yt-policy. / Upload via the Data API.
 ---
 # yt-upload
 
@@ -74,7 +75,7 @@ in, commit hay gửi nội dung hai file này.
 - **Quota**: 10.000 đơn vị/ngày. Một lần upload tốn khoảng 100 (YouTube hạ từ ~1.600 trong năm
   2025), phụ đề 400, thumbnail 50. Hết quota thì đợi tới nửa đêm giờ Pacific; không thử lại liên tục.
 - **App ở chế độ Testing**: token hết hạn sau 7 ngày, phải chạy lại `auth`.
-- **Thumbnail tuỳ chỉnh**: kênh phải xác minh số điện thoại. Ảnh JPG/PNG ≤ 2 MB, nên 1280x720
+- **Thumbnail tuỳ chỉnh**: kênh phải xác minh số điện thoại. Ảnh JPEG/PNG ≤ 50 MB, 16:9, YouTube khuyên 3840x2160
   (`yt-video frame --size 1280x720`).
 - Thumbnail, phụ đề, playlist chạy sau upload; nếu lỗi thì video vẫn đã lên, chạy lại riêng lệnh
   `thumbnail` / `captions`, không upload lại video (tạo bản trùng).

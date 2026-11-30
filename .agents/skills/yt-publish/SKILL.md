@@ -1,9 +1,9 @@
 ---
 name: yt-publish
 description: >-
-  Tính giờ đăng tối ưu, vệ sinh số liệu, và hiểu vòng đời thuật toán 4 pha
-  của video YouTube. Dùng khi "đăng lúc mấy giờ", "video bị chết", "có nên xóa
-  video", "vệ sinh analytics", hoặc khi video đứng yên sau 24 giờ.
+  Chọn GIỜ đăng bằng độ trễ sweep 12-13 giờ, vệ sinh số liệu 48 giờ đầu, vòng đời 4 pha của video.
+  Dùng khi "đăng lúc mấy giờ", "video bị chết", "có nên xóa video", video đứng yên sau 24 giờ. Thao
+  tác đăng lên YouTube: yt-upload. / When to publish, video lifecycle.
 ---
 
 # yt-publish — Toán Giờ Đăng & Vệ Sinh Số Liệu

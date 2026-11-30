@@ -1,9 +1,9 @@
 ---
 name: yt-chapters
 description: >-
-  Write YouTube chapters from a transcript, validated against YouTube's own
-  rules so they actually render. Use for "add chapters", "timestamps",
-  "break this video into sections".
+  Tạo chapters (mốc thời gian chương) cho mô tả video từ transcript, kiểm theo luật của YouTube để
+  chúng hiện ra. Dùng cho "thêm chapters", "timestamps", "chia chương", "mốc thời gian". / YouTube
+  chapters from a transcript.
 ---
 
 # yt-chapters
@@ -41,5 +41,5 @@ than one syllable but still a draft. Get the transcript from `../yt-fetch/fetch.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

@@ -1,0 +1,45 @@
+{"q": "đăng video này lên kênh giúp mình, để chế độ riêng tư", "expect": "yt-upload"}
+{"q": "nên đăng video lúc mấy giờ thì tốt", "expect": "yt-publish"}
+{"q": "video mới đăng 3 ngày mà ít view quá, tại sao", "expect": "yt-diagnose"}
+{"q": "lấy số liệu CTR và impressions của video tuần trước", "expect": "yt-analytics"}
+{"q": "kênh mình bao giờ thì đủ điều kiện bật kiếm tiền", "expect": "yt-analytics"}
+{"q": "người xem bỏ đi ở phút thứ 2, đây là file csv retention", "expect": "yt-retention"}
+{"q": "sửa lại 60 giây đầu vì người xem bỏ ngay từ đầu", "expect": "yt-hook60"}
+{"q": "viết kịch bản video về lạm phát", "expect": "yt-script", "also": ["yt-economics"]}
+{"q": "cho mình 5 ý tưởng tiêu đề cho video này", "expect": "yt-package"}
+{"q": "viết mô tả và tag cho video", "expect": "yt-seo"}
+{"q": "làm cái thumbnail chữ VÌ SAO THUA từ ảnh này", "expect": "yt-thumbnail"}
+{"q": "thumbnail này nhìn trên điện thoại có rõ không, so với đối thủ", "expect": "yt-thumbnail"}
+{"q": "thêm chapters mốc thời gian vào mô tả", "expect": "yt-chapters"}
+{"q": "trả lời mấy bình luận này giúp mình", "expect": "yt-comment"}
+{"q": "lên lịch đăng video cho tháng sau", "expect": "yt-plan"}
+{"q": "kênh mới nên chọn ngách nào", "expect": "yt-market"}
+{"q": "đặt tên kênh và xác định khán giả", "expect": "yt-audience"}
+{"q": "audit toàn bộ kênh của tôi xem cần sửa gì", "expect": "yt-audit"}
+{"q": "phân tích kênh Vietcetera xem họ làm chủ đề gì ăn view", "expect": "yt-competitor"}
+{"q": "so sánh 3 kênh đối thủ với kênh mình", "expect": "yt-competitor"}
+{"q": "tìm những video đang viral trong ngách lịch sử", "expect": "yt-viral"}
+{"q": "lấy phụ đề của video youtube này https://youtu.be/abc", "expect": "yt-fetch"}
+{"q": "tạo phụ đề cho file raw.mp4 trên máy", "expect": "yt-transcribe"}
+{"q": "cắt chỗ im lặng và chỗ nói vấp trong file quay", "expect": "yt-edit"}
+{"q": "cắt từ 0:30 đến 2:15 rồi ghép intro vào", "expect": "yt-video"}
+{"q": "âm lượng video nhỏ quá, chuẩn hóa giúp", "expect": "yt-video"}
+{"q": "ghép các ảnh AI này với giọng đọc thành video", "expect": "yt-assemble"}
+{"q": "dựng video faceless từ ảnh và file voice", "expect": "yt-assemble"}
+{"q": "cắt video dài này thành mấy cái shorts", "expect": "yt-shorts"}
+{"q": "file thu âm bị ồn tiếng quạt, lọc giúp", "expect": "yt-voice"}
+{"q": "chuẩn bị kịch bản cho giọng AI đọc đúng số và ngày tháng", "expect": "yt-voice"}
+{"q": "chọn phong cách hình ảnh và viết prompt cho từng cảnh", "expect": "yt-style"}
+{"q": "viết prompt video Veo cho cảnh trận đánh", "expect": "yt-style"}
+{"q": "kiểm tra số liệu và nguồn trong kịch bản trước khi quay", "expect": "yt-research"}
+{"q": "vẽ biểu đồ GDP cho video", "expect": "yt-research", "also": ["yt-economics"]}
+{"q": "làm video về trận Bạch Đằng năm 938", "expect": "yt-history"}
+{"q": "video giải thích vì sao tỷ giá đô la tăng", "expect": "yt-economics"}
+{"q": "vẽ bản đồ Đông Nam Á có Hoàng Sa Trường Sa", "expect": "yt-geography"}
+{"q": "video về nghiên cứu mới nói cà phê giúp sống lâu", "expect": "yt-science"}
+{"q": "dịch phụ đề và tiêu đề sang tiếng Anh", "expect": "yt-localize"}
+{"q": "video này có bị gậy bản quyền không, có cần khai báo AI không", "expect": "yt-policy"}
+{"q": "làm video này từ đầu đến khi đăng", "expect": "yt-pipeline"}
+{"q": "tìm kiếm video về chủ đề AI trên toàn youtube bằng transcriptapi", "expect": "youtube-full"}
+{"q": "tải video của chính mình từ youtube về để cắt", "expect": "yt-fetch"}
+{"q": "hẹn giờ đăng video lúc 23h tối mai", "expect": "yt-upload"}

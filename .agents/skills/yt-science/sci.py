@@ -14,33 +14,17 @@
 Network lookups use public APIs without keys (Crossref, arXiv, NCBI E-utilities). Keep it to a
 few lookups per minute.
 """
-import argparse, json, math, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import argparse, json, math, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 UA = "yt-skills/1.0 (YouTube science fact-checking)"
 
 
 def http_get(url, timeout=30):
-    import ssl
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read().decode("utf-8")
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        raise
-    except urllib.error.URLError as e:
-        if not isinstance(getattr(e, "reason", None), ssl.SSLError):
-            raise
-    r = subprocess.run(["curl", "-sL", "--max-time", str(timeout), "-A", UA, "-w", "\n%{http_code}", url],
-                       capture_output=True)
-    body, _, code = r.stdout.decode("utf-8").rpartition("\n")
-    if code == "404":
-        return None
-    if r.returncode or not code.startswith("2"):
-        raise RuntimeError(f"HTTP {code or r.returncode} for {url}")
-    return body
+    """None on 404, so callers can say 'not found'."""
+    return Y.http_get(url, timeout, headers={"User-Agent": UA}, allow_404=True)
 
 
 def clean_doi(s):

@@ -1,9 +1,10 @@
 ---
 name: yt-transcribe
 description: >-
-  Tạo transcript .srt có timecode từ video/audio của chính người dùng, chạy Whisper ngay trên máy
-  (không cần đăng lên YouTube, không cần API key). Dùng cho "tạo phụ đề", "lấy transcript video
-  này", "gỡ băng", "transcribe", hoặc khi yt-edit / yt-shorts / yt-chapters cần .srt mà mới có file video.
+  Tạo transcript .srt có timecode từ file video/audio TRÊN MÁY bằng Whisper (chưa cần đăng, không cần
+  key). Dùng cho "tạo phụ đề cho file này", "gỡ băng", "transcribe", hoặc khi
+  yt-edit/yt-assemble/yt-chapters cần .srt mà mới có file. Video đã có trên YouTube: yt-fetch. / Local
+  Whisper transcription.
 ---
 # yt-transcribe
 

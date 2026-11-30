@@ -1,11 +1,10 @@
 ---
 name: yt-script
 description: >-
-  Write a YouTube video script from a raw idea - hook options off 21
-  formulas, scored, then the full spoken script with the retention beats
-  marked. Use whenever the user wants a video script, a hook, an opening
-  line, "what should I say", "write my next video", or is about to record
-  and does not have the first fifteen seconds yet.
+  Viết kịch bản video từ một ý tưởng: 5 hook theo 21 công thức có chấm điểm, rồi kịch bản đầy đủ có
+  đánh dấu nhịp giữ chân và [ON SCREEN]. Dùng cho "viết kịch bản", "viết hook", "câu mở đầu", "video
+  tới nói gì". Video dựa trên dữ kiện: đọc thêm yt-research và skill chủ đề. / Write a script with
+  scored hooks.
 ---
 
 # yt-script
@@ -21,12 +20,15 @@ python3 hookscore.py --hook "one line"      # score a single one
 
 ## Before you write
 
-1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root (the workspace root, next to `channel.md`); also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
    read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
+2. Fact-based video (history, economics, geography, science/tech): read `yt-research` and the topic
+   skill (`yt-history`, `yt-economics`, `yt-geography`, `yt-science`) before writing, and run
+   `yt-research/claims.py` on the draft. Narration for a TTS voice: `yt-voice prep` after the script.
+3. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
    one, ask for it or write the line without it.
 
 ## The shape
@@ -61,5 +63,5 @@ hooks only; treat Vietnamese scores as a second opinion, not a measurement.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

@@ -25,6 +25,8 @@ Data (~18 MB, downloaded once) is cached in ~/.cache/yt-skills/geo. `map` needs 
 missing and `uv` exists, the script re-runs itself with `uv run --with matplotlib`.
 """
 import argparse, json, math, os, re, shutil, subprocess, sys, unicodedata, urllib.error, urllib.request
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 CACHE = os.path.expanduser("~/.cache/yt-skills/geo")
 RAW = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
@@ -56,18 +58,7 @@ ALIASES = {  # Vietnamese spellings Natural Earth does not carry
 # ---------------------------------------------------------------- data
 
 def http_get(url, timeout=120):
-    import ssl
-    req = urllib.request.Request(url, headers={"User-Agent": "yt-skills/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read()
-    except urllib.error.URLError as e:
-        if not isinstance(getattr(e, "reason", None), ssl.SSLError):
-            raise
-    r = subprocess.run(["curl", "-sfL", "--max-time", str(timeout), url], capture_output=True)
-    if r.returncode:
-        raise RuntimeError(f"download failed (curl exit {r.returncode}): {url}")
-    return r.stdout
+    return Y.http_get(url, timeout, binary=True)
 
 
 def load(name):
@@ -230,17 +221,7 @@ def cmd_area(a):
 
 
 def ensure_matplotlib():
-    try:
-        import matplotlib  # noqa: F401
-        return
-    except ImportError:
-        pass
-    if os.environ.get("YT_GEO_VIA_UV") or not shutil.which("uv"):
-        sys.exit("matplotlib missing. Install it: pip install matplotlib  (or brew install uv)")
-    env = dict(os.environ, YT_GEO_VIA_UV="1")
-    sys.exit(subprocess.call([shutil.which("uv"), "run", "--quiet", "--no-project", "--python", "3.12",
-                              "--with", "matplotlib", "python", os.path.abspath(__file__)] + sys.argv[1:],
-                             env=env))
+    Y.ensure(["matplotlib"], __file__)
 
 
 THEMES = {

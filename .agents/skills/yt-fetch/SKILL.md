@@ -1,10 +1,11 @@
 ---
 name: yt-fetch
 description: >-
-  Get a YouTube transcript, a channel's recent videos with view counts, or your own video file,
-  using yt-dlp and no API key. Use for "get the transcript of this video", "lấy phụ đề video này",
-  "pull the last 30 videos of this channel", "download my video", or whenever another skill needs a
-  .srt or a collected.json and the user has only a link.
+  Lấy transcript .srt, danh sách video kèm view của một kênh, hoặc tải video CỦA BẠN từ một link
+  YouTube, bằng yt-dlp, không cần key. Dùng cho "lấy phụ đề video này", "lấy 30 video gần nhất của
+  kênh", "tải video của tôi về", "tải video của chính mình từ YouTube", "download video", hoặc khi
+  skill khác cần file .srt/collected.json. Chưa đăng lên YouTube: yt-transcribe. / Fetch transcripts
+  and channel listings.
 ---
 # yt-fetch
 

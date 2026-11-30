@@ -1,11 +1,10 @@
 ---
 name: yt-science
 description: >-
-  Làm video khoa học và công nghệ: kiểm tra bài báo gốc (DOI, arXiv, PubMed, bị rút chưa, đã bình
-  duyệt chưa, loại nghiên cứu), nói đúng mức chắc chắn, rủi ro tương đối và tuyệt đối, giải thích
-  bằng ví von và thang đo, video review/công nghệ, chính sách y tế và an toàn của YouTube. Dùng khi
-  video về vật lý, sinh học, y học, sức khỏe, vũ trụ, AI, công nghệ, sản phẩm, "các nhà khoa học
-  phát hiện".
+  Nội dung video khoa học và công nghệ: kiểm bài báo gốc (DOI, arXiv, PubMed, bị rút, preprint, loại
+  nghiên cứu), mức chắc chắn, rủi ro tương đối/tuyệt đối, thang đo, review công nghệ, chính sách y tế.
+  Dùng khi video về vật lý, sinh học, y học, sức khỏe, vũ trụ, AI, công nghệ, "các nhà khoa học phát
+  hiện", "một nghiên cứu mới nói". / Science and tech video content.
 ---
 # yt-science
 

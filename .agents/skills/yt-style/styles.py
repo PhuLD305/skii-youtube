@@ -25,6 +25,8 @@ Scene text should be written in English, concrete and visual (who, where, light,
 Never paste the whole styles.json into the context: use list / suggest / show.
 """
 import argparse, json, os, re, subprocess, sys, unicodedata, urllib.error, urllib.request
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "styles.json")
@@ -236,18 +238,7 @@ def cmd_scenes(a):
 # ---------------------------------------------------------------- sync
 
 def http_get(url, timeout=60):
-    import ssl
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (yt-skills styles sync)"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read().decode("utf-8")
-    except urllib.error.URLError as e:
-        if not isinstance(getattr(e, "reason", None), ssl.SSLError):
-            raise
-    r = subprocess.run(["curl", "-sfL", "--max-time", str(timeout), "-A", "Mozilla/5.0", url], capture_output=True)
-    if r.returncode:
-        raise RuntimeError(f"curl exit {r.returncode}")
-    return r.stdout.decode("utf-8")
+    return Y.http_get(url, timeout)
 
 
 def parse_library(html):

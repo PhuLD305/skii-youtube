@@ -42,6 +42,8 @@ bạn mình tôi ta họ nó chúng anh em chị ai gì sao nào bao thế vậy
 phần tập full official video clip mv hd ep part review vlog shorts short
 the a an of to in on for and or is are be with how why what who when your you my i it this that
 from at by as vs vs. do does did can will not no new all top""".split())
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 
 def nfc(s):
@@ -51,15 +53,7 @@ def nfc(s):
 # ---------------------------------------------------------------- collect
 
 def ytdlp():
-    if shutil.which("yt-dlp"):
-        return ["yt-dlp"]
-    if shutil.which("uvx"):
-        return ["uvx", "--from", "yt-dlp[default]", "yt-dlp"]
-    try:
-        import yt_dlp  # noqa: F401
-        return [sys.executable, "-m", "yt_dlp"]
-    except ImportError:
-        sys.exit("yt-dlp not found: brew install yt-dlp  (or brew install uv)")
+    return Y.ytdlp()
 
 
 def channel_url(s):

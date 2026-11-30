@@ -1,6 +1,6 @@
 # voice.md  (giọng của kênh / your channel's voice)
 
-Fill this in and keep it in the project root, or copy it to `~/.claude/youtube/voice.md`. Every
+Fill this in and keep it in the project root, next to `channel.md`. Every
 skill that writes in your voice (`yt-script`, `yt-package`, `yt-seo`, `yt-comment`, `yt-plan`,
 `yt-audit`) reads it first. Ten minutes here is worth more than any prompt you will ever write,
 because on YouTube you have to say the words out loud and a script in the wrong voice is unreadable

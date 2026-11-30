@@ -1,10 +1,9 @@
 ---
 name: yt-plan
 description: >-
-  Plan a week or a month of YouTube uploads - what to post, when, and in
-  what order, sized to the creator's actual capacity. Use for "plan my
-  week", "content calendar", "what should I post", "I have no idea what to
-  make next".
+  Lên lịch đăng cho tuần hoặc tháng theo thời gian thật người dùng có: đăng gì, khi nào, thứ tự nào.
+  Dùng cho "lên kế hoạch tuần", "lịch nội dung", "tuần này đăng gì". Giờ đăng cụ thể của một video:
+  yt-publish. Chọn ngách: yt-market. / Weekly or monthly content plan.
 ---
 
 # yt-plan
@@ -14,7 +13,7 @@ A plan that does not fit the week is a list of regrets. Ask two questions before
 
 ## Before you write
 
-1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root (the workspace root, next to `channel.md`); also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
@@ -42,5 +41,5 @@ goes wrong.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

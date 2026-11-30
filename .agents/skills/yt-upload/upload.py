@@ -18,6 +18,8 @@ until then). Credentials live in ~/.config/yt-upload/ (override: YT_UPLOAD_DIR),
 Needs: pip install google-api-python-client google-auth-oauthlib
 """
 import argparse, datetime as dt, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 CONF = os.path.expanduser(os.environ.get("YT_UPLOAD_DIR", "~/.config/yt-upload"))
 SECRET = os.path.join(CONF, "client_secret.json")
@@ -28,12 +30,8 @@ PRIVACY = ("private", "unlisted", "public")
 
 
 def libs():
-    try:
-        from google.oauth2.credentials import Credentials            # noqa: F401
-        from google_auth_oauthlib.flow import InstalledAppFlow       # noqa: F401
-        from googleapiclient.discovery import build                  # noqa: F401
-    except ImportError:
-        sys.exit("Missing libraries. Run:\n  pip install google-api-python-client google-auth-oauthlib")
+    Y.ensure(["google-api-python-client", "google-auth-oauthlib"], __file__,
+             modules=["googleapiclient", "google_auth_oauthlib"])
 
 
 def creds(interactive=False):
@@ -196,8 +194,11 @@ def validate(m):
     for k in ("thumbnail", "captions"):
         if m.get(k) and not os.path.isfile(m[k]):
             errs.append(f"{k} file not found: {m[k]}")
-    if m.get("thumbnail") and os.path.getsize(m["thumbnail"]) > 2 * 1024 * 1024:
-        errs.append("thumbnail is over 2 MB")
+    if m.get("thumbnail"):
+        if os.path.isfile(m["thumbnail"]) and os.path.getsize(m["thumbnail"]) > 50 * 1024 * 1024:
+            errs.append("thumbnail is over 50 MB (thumbnails.set limit)")
+        if not m["thumbnail"].lower().endswith((".jpg", ".jpeg", ".png")):
+            errs.append("thumbnail must be JPEG or PNG for the API")
     return errs
 
 

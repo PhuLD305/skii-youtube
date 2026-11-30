@@ -1,11 +1,10 @@
 ---
 name: yt-policy
 description: >-
-  Kiểm tra trước khi đăng: chính sách cộng đồng và quảng cáo của YouTube, khai báo nội dung AI, quảng
-  cáo trả phí, nội dung cho trẻ em, bản quyền nhạc/hình (Content ID, gậy bản quyền), nội dung tái sử
-  dụng, thông tin sai lệch y tế/tài chính, điều kiện kiếm tiền (YPP), và các quy định Việt Nam (bản đồ,
-  Biển Đông, quảng cáo thực phẩm chức năng, tư vấn đầu tư). Dùng trước mỗi lần đăng, hoặc khi hỏi
-  "video này có bị gậy không", "có bật kiếm tiền được không", "có cần khai báo AI không".
+  Kiểm tra trước khi đăng: khai báo AI, quảng cáo trả phí, nội dung trẻ em, bản quyền nhạc/hình, phù
+  hợp quảng cáo, thông tin y tế/tài chính sai, quy định Việt Nam (Biển Đông, TPCN, tư vấn đầu tư),
+  điều kiện kiếm tiền. Dùng trước mỗi lần đăng, hoặc "có bị gậy không", "có cần khai báo AI không",
+  "bật kiếm tiền được không". / Pre-publish policy check.
 ---
 # yt-policy
 

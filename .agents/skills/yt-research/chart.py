@@ -21,19 +21,11 @@ Needs matplotlib. If it is not installed and `uv` is on PATH, the script re-runs
 `uv run --with matplotlib` (installed into uv's cache, not your Python). --animate needs ffmpeg.
 """
 import argparse, csv, math, os, shutil, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+import ytskills as Y  # shared helpers: http_get, ensure, ytdlp
 
 def ensure_matplotlib():
-    try:
-        import matplotlib  # noqa: F401
-        return
-    except ImportError:
-        pass
-    if os.environ.get("YT_CHART_VIA_UV") or not shutil.which("uv"):
-        sys.exit("matplotlib missing. Install it: pip install matplotlib  (or brew install uv)")
-    env = dict(os.environ, YT_CHART_VIA_UV="1")
-    sys.exit(subprocess.call([shutil.which("uv"), "run", "--quiet", "--no-project", "--python", "3.12",
-                              "--with", "matplotlib", "python", os.path.abspath(__file__)] + sys.argv[1:],
-                             env=env))
+    Y.ensure(["matplotlib"], __file__)
 
 
 THEMES = {

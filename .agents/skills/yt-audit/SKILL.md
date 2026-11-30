@@ -1,9 +1,10 @@
 ---
 name: yt-audit
 description: >-
-  Audit a YouTube channel end to end - packaging, consistency, the first
-  fifteen seconds, and what to fix first. Use for "audit my channel", "why
-  isn't my channel growing", "review my videos", or a pasted channel URL.
+  Đánh giá tổng thể MỘT kênh (thường là kênh của người dùng): packaging, độ đều đặn, 15 giây đầu, việc
+  cần sửa trước. Dùng cho "audit kênh tôi", "đánh giá toàn bộ kênh", "kênh tôi cần sửa gì", "vì sao
+  kênh không lớn", "review kênh", một link kênh. Phân tích số liệu một video: yt-diagnose. Phân tích
+  kênh đối thủ: yt-competitor. / Audit one channel end to end.
 ---
 
 # yt-audit
@@ -12,7 +13,7 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 
 ## Before you write
 
-1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root (the workspace root, next to `channel.md`); also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
@@ -44,5 +45,5 @@ Never open an audit with praise you do not mean, and never end one with a list o
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

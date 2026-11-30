@@ -1,9 +1,10 @@
 ---
 name: yt-video
 description: >-
-  Cắt, ghép và hoàn thiện file video bằng ffmpeg: giữ/bỏ đoạn theo timecode, ghép intro/outro,
-  chuẩn âm lượng -14 LUFS, chèn nhạc nền, gắn phụ đề, chụp frame làm thumbnail. Dùng cho "cắt từ
-  0:30 đến 2:15", "ghép intro vào", "chèn nhạc", "âm lượng nhỏ quá", "gắn phụ đề", "lấy ảnh thumbnail".
+  Cắt, ghép và hoàn thiện file video bằng ffmpeg theo timecode bạn đưa: giữ/bỏ đoạn, ghép intro/outro,
+  chuẩn âm lượng -14 LUFS, nhạc nền, phụ đề, chụp frame. Dùng cho "cắt từ 0:30 đến 2:15", "ghép
+  intro", "âm lượng nhỏ quá", "lấy một frame". Tìm chỗ thừa tự động: yt-edit. Dựng từ ảnh:
+  yt-assemble. / ffmpeg trims, joins, loudness.
 ---
 # yt-video
 
@@ -18,7 +19,7 @@ python3 video.py concat intro.mp4 main.mp4 outro.mp4 -o final.mp4
 python3 video.py loudnorm final.mp4                              # -14 LUFS
 python3 video.py music final.mp4 --track bgm.mp3 --volume 0.12 --duck
 python3 video.py subs final.mp4 --srt final.vi.srt               # track phụ đề mềm
-python3 video.py frame final.mp4 --at 01:23 --size 1280x720      # ảnh thumbnail
+python3 video.py frame final.mp4 --at 01:23 --size 1920x1080     # ảnh nền thumbnail
 ```
 
 Cờ chung: `-o out.mp4`, `--dry-run` (chỉ in lệnh ffmpeg), `--fast` (encoder phần cứng của Mac,

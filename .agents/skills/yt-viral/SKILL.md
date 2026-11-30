@@ -1,10 +1,10 @@
 ---
 name: yt-viral
 description: >-
-  Find what is actually working in the user's niche on YouTube and rank it
-  by how far each video beat its own channel, then name the formula. Use for
-  "what's working right now", "find viral videos in my niche", "why did this
-  blow up", competitor research, or a swipe file.
+  Tìm video đang chạy tốt trong cả NGÁCH (nhiều kênh), xếp theo bội số so với trung vị của chính kênh
+  đó, gọi tên công thức tiêu đề, làm swipe file. Dùng cho "cái gì đang hot trong ngách", "tìm video
+  viral", "vì sao video này nổ". Phân tích sâu vài kênh cụ thể: yt-competitor. / Outlier videos across
+  a niche.
 ---
 
 # yt-viral
@@ -47,5 +47,5 @@ formulas as English ones.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**

@@ -1,11 +1,10 @@
 ---
 name: yt-competitor
 description: >-
-  Phân tích nội dung kênh khác (đối thủ, kênh cùng ngách): số liệu (trung vị view, nhịp đăng, thời
-  lượng, xu hướng, series, chủ đề ăn view/yếu, kiểu tiêu đề), so sánh nhiều kênh với kênh của bạn để
-  tìm khoảng trống, và cách họ viết kịch bản (30 giây đầu, tốc độ nói, nhịp "nhưng", kêu gọi đăng ký,
-  xưng hô) từ transcript. Dùng cho "phân tích kênh X", "đối thủ đang làm gì", "kênh này vì sao lên",
-  "so sánh với kênh tôi", "học cách mở đầu của kênh khác".
+  Phân tích sâu 3-5 kênh KHÁC (đối thủ, cùng ngách): trung vị view, nhịp đăng, thời lượng, series, chủ
+  đề ăn view, kiểu tiêu đề, cách viết kịch bản và mở đầu từ transcript, và khoảng trống so với kênh
+  của bạn. Dùng cho "phân tích kênh X", "đối thủ đang làm gì", "so với kênh tôi". Tìm video viral của
+  cả ngách: yt-viral. / Deep competitor channel analysis.
 ---
 # yt-competitor
 

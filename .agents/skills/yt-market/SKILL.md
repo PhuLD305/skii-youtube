@@ -1,9 +1,9 @@
 ---
 name: yt-market
 description: >-
-  Chọn thị trường (vùng biển) và tuyến nội dung (đàn cá) cho kênh YouTube mới
-  dựa trên dữ liệu định lượng. Dùng khi "chọn ngách", "nên làm chủ đề gì",
-  "thị trường nào còn cơ hội", hoặc khi kênh dưới 10 video mà impressions/video < 5.000.
+  Chọn thị trường và tuyến nội dung (ngách) cho kênh MỚI bằng dữ liệu định lượng. Dùng khi "chọn
+  ngách", "nên làm chủ đề gì", "thị trường nào còn cơ hội", kênh dưới 10 video. Lên lịch các video cụ
+  thể: yt-plan. / Pick a niche for a new channel.
 ---
 
 # yt-market — Chọn Vùng Biển & Đàn Cá

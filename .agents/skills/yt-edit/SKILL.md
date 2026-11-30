@@ -1,10 +1,9 @@
 ---
 name: yt-edit
 description: >-
-  Turn a raw recording's transcript into an edit decision list - dead air,
-  filler cues and retakes, with timecodes. Use for "edit this", "cut the
-  dead space", "tighten this video", "I rambled", or any request to shorten
-  footage from a transcript.
+  Tìm chỗ cần cắt trong file QUAY THẬT từ transcript: khoảng lặng, "ừm", câu nói lại; xuất danh sách
+  cắt và áp dụng bằng ffmpeg. Dùng cho "cắt chỗ thừa", "làm gọn video", "tôi nói vấp nhiều". Cắt theo
+  timecode bạn đưa: yt-video. Dựng từ ảnh AI: yt-assemble. / Dead air and retakes from a transcript.
 ---
 
 # yt-edit
@@ -46,5 +45,5 @@ against the footage before you trust the runtime at the bottom.
 
 ## The gate
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
+Nothing here publishes. This skill writes; publishing goes through `yt-policy` then `yt-upload`, never from here. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**
