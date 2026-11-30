@@ -22,7 +22,9 @@ def ytdlp_cmd():
     if shutil.which("yt-dlp"):
         return ["yt-dlp"]
     if shutil.which("uvx"):
-        return ["uvx", "yt-dlp"]
+        # [default] pulls in certifi; plain `uvx yt-dlp` fails with CERTIFICATE_VERIFY_FAILED on
+        # python.org builds of Python, which ship without CA certificates
+        return ["uvx", "--from", "yt-dlp[default]", "yt-dlp"]
     try:
         import yt_dlp  # noqa: F401
         return [sys.executable, "-m", "yt_dlp"]

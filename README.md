@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **28 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **29 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -45,3 +45,6 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 
 ### 6. Phong cách hình ảnh
 `yt-style` — 300 phong cách hình ảnh/video từ thư viện TungDV AutoFlow & AutoMuse (dùng với sự cho phép của chủ sở hữu). `styles.py` gợi ý phong cách theo chủ đề và ghép prompt chuẩn cho Google Flow (Imagen/Veo) hoặc tool cá nhân từ danh sách cảnh, giữ nhân vật nhất quán. `styles.py sync` cập nhật thư viện.
+
+### 7. Phân tích kênh khác
+`yt-competitor` — Phân tích kênh đối thủ: trung vị view, nhịp đăng, thời lượng, xu hướng, series, chủ đề ăn view/yếu, kiểu tiêu đề; so sánh với kênh của bạn để tìm khoảng trống; và cách họ viết kịch bản (30 giây đầu, tốc độ nói, bước ngoặt, kêu gọi đăng ký, xưng hô) từ transcript top video so với video yếu.
