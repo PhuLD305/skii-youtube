@@ -13,11 +13,13 @@ python3 upload.py upload final.mp4 --meta meta.json      # in kế hoạch, KHÔ
 python3 upload.py upload final.mp4 --meta meta.json --yes
 python3 upload.py thumbnail VIDEO_ID thumb.jpg --yes
 python3 upload.py captions VIDEO_ID final.vi.srt --lang vi --yes
+python3 upload.py localize VIDEO_ID loc.json --yes          # thêm tiêu đề/mô tả dịch cho video đã đăng
 python3 upload.py status VIDEO_ID
 ```
 
 ## Quy trình (bắt buộc theo thứ tự)
 
+0. Chạy `yt-policy` (`policy.py check work/<slug>`); còn BLOCK thì không đăng.
 1. Đọc `channel.md` (ngôn ngữ, khung tiêu đề, giờ đăng đã chọn). Tiêu đề/mô tả/tag chưa có thì
    dùng `yt-package` / `yt-seo` để viết; không tự bịa rồi đăng.
 2. Viết `meta.json` cạnh video:
@@ -33,10 +35,16 @@ python3 upload.py status VIDEO_ID
      "made_for_kids": false,
      "thumbnail": "thumb.jpg",
      "captions": "final.vi.srt",
-     "playlist": "PLxxxx"
+     "playlist": "PLxxxx",
+     "ai_content": false,
+     "paid_promotion": false,
+     "localizations": {"en": {"title": "...", "description": "..."}},
+     "extra_captions": {"en": "final.en.srt"}
    }
    ```
-   Chỉ `title` là bắt buộc. Giờ đăng: xem `yt-publish` (đăng + 12-13h = giờ cao điểm).
+   Bắt buộc: `title` và `ai_content` (true khi có hình/giọng AI hoặc chỉnh sửa trông như thật về
+   người, sự kiện, địa điểm có thật; xem `yt-policy`). `paid_promotion` true khi có tài trợ.
+   `localizations` và `extra_captions` do `yt-localize` viết. Giờ đăng: xem `yt-publish` (đăng + 12-13h = giờ cao điểm).
 3. Chạy **không có `--yes`**. Script kiểm tra (tiêu đề ≤ 100 ký tự, mô tả ≤ 5000 byte, không có
    `<` `>`, giờ hẹn ở tương lai và có múi giờ) rồi in kế hoạch.
 4. Đưa nguyên kế hoạch cho người dùng và hỏi. **Chỉ chạy `--yes` khi người dùng đồng ý rõ ràng
@@ -63,8 +71,8 @@ in, commit hay gửi nội dung hai file này.
 
 - **Project chưa qua kiểm duyệt của Google**: mọi video upload qua API bị khoá ở chế độ
   private, kể cả khi đặt `public`. Mở thủ công trong Studio, hoặc xin audit API của YouTube.
-- **Quota**: 10.000 đơn vị/ngày. Một lần upload tốn khoảng 1.600, phụ đề 400, thumbnail 50, nên
-  được khoảng 5-6 video/ngày. Hết quota thì đợi tới nửa đêm giờ Pacific; không thử lại liên tục.
+- **Quota**: 10.000 đơn vị/ngày. Một lần upload tốn khoảng 100 (YouTube hạ từ ~1.600 trong năm
+  2025), phụ đề 400, thumbnail 50. Hết quota thì đợi tới nửa đêm giờ Pacific; không thử lại liên tục.
 - **App ở chế độ Testing**: token hết hạn sau 7 ngày, phải chạy lại `auth`.
 - **Thumbnail tuỳ chỉnh**: kênh phải xác minh số điện thoại. Ảnh JPG/PNG ≤ 2 MB, nên 1280x720
   (`yt-video frame --size 1280x720`).

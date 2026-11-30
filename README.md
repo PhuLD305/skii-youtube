@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **29 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **32 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -48,3 +48,9 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 
 ### 7. Phân tích kênh khác
 `yt-competitor` — Phân tích kênh đối thủ: trung vị view, nhịp đăng, thời lượng, xu hướng, series, chủ đề ăn view/yếu, kiểu tiêu đề; so sánh với kênh của bạn để tìm khoảng trống; và cách họ viết kịch bản (30 giây đầu, tốc độ nói, bước ngoặt, kêu gọi đăng ký, xưng hô) từ transcript top video so với video yếu.
+
+### 8. Số liệu, đa ngôn ngữ, chính sách
+`yt-analytics` — Số liệu kênh qua YouTube Analytics API (view, giờ xem, AVD%, sub, nguồn traffic, retention cho `yt-retention`, tiến độ YPP) và Reporting API (impressions, CTR theo nguồn).
+`yt-localize` — Dịch phụ đề giữ timecode, dịch tiêu đề/mô tả giữ chương và link, kiểm tốc độ đọc, gắn vào `meta.json` để `yt-upload` gửi cùng video; kiểm track lồng tiếng.
+`yt-policy` — Kiểm tra trước khi đăng: khai báo AI, quảng cáo trả phí, nội dung trẻ em, bản quyền nhạc/hình, phù hợp quảng cáo, y tế/tài chính, quy định Việt Nam (Biển Đông, TPCN, tư vấn đầu tư), điều kiện YPP. BLOCK thì không đăng.
+`yt-upload` giờ gửi thêm khai báo AI (`ai_content`), quảng cáo trả phí, tiêu đề/mô tả đa ngôn ngữ và phụ đề nhiều ngôn ngữ.

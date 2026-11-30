@@ -92,7 +92,7 @@ def api_error(e):
     except Exception:
         reason, msg = "", str(e)
     hints = {
-        "quotaExceeded": "Daily API quota used up (an upload costs ~1600 of 10,000 units). Resets at midnight Pacific time.",
+        "quotaExceeded": "Daily API quota used up (10,000 units/day; an upload costs ~100, captions ~400, thumbnail ~50). Resets at midnight Pacific time.",
         "uploadLimitExceeded": "The channel hit YouTube's daily upload limit. Try again in 24h.",
         "forbidden": "This account cannot do that. Thumbnails need a phone-verified channel.",
         "invalidPublishAt": "--publish-at must be in the future and in ISO 8601 with a timezone.",
@@ -137,6 +137,10 @@ def load_meta(args):
             m["description"] = f.read()
     if args.kids:
         m["made_for_kids"] = True
+    if getattr(args, "ai", None):
+        m["ai_content"] = args.ai == "yes"
+    if getattr(args, "paid", False):
+        m["paid_promotion"] = True
     m.setdefault("privacy", "private")
     m.setdefault("category", "22")
     m.setdefault("made_for_kids", False)
@@ -174,6 +178,21 @@ def validate(m):
                 errs.append("publish_at is in the past")
             if m["privacy"] != "private":
                 errs.append("publish_at only works with privacy=private (YouTube flips it to public at that time)")
+    if m.get("ai_content") is None:
+        errs.append('ai_content must be set: true if realistic AI/altered people, events or places appear '
+                    '(YouTube "altered or synthetic content"), false otherwise. Run yt-policy if unsure.')
+    locs = m.get("localizations") or {}
+    if locs and not m.get("language"):
+        errs.append("localizations need 'language' (the video's own language) to be set")
+    for lang, loc in locs.items():
+        if not (loc.get("title") or "").strip():
+            errs.append(f"localizations.{lang}: title missing")
+        elif len(loc["title"]) > 100:
+            errs.append(f"localizations.{lang}: title is {len(loc['title'])} chars (max 100)")
+        if len((loc.get("description") or "").encode("utf-8")) > 5000:
+            errs.append(f"localizations.{lang}: description over 5000 bytes")
+        if lang == m.get("language"):
+            errs.append(f"localizations.{lang}: same as the video's own language")
     for k in ("thumbnail", "captions"):
         if m.get(k) and not os.path.isfile(m[k]):
             errs.append(f"{k} file not found: {m[k]}")
@@ -195,9 +214,17 @@ def cmd_upload(args):
     print(f"  tags:        {', '.join(m.get('tags', [])) or '-'}")
     print(f"  privacy:     {m['privacy']}" + (f", goes public at {m['publish_at']}" if m.get("publish_at") else ""))
     print(f"  category:    {m['category']}   made for kids: {m['made_for_kids']}   language: {m.get('language', '-')}")
+    print(f"  AI content:  {m.get('ai_content')}   paid promotion: {bool(m.get('paid_promotion'))}")
+    if m.get("localizations"):
+        print(f"  localized:   {', '.join(sorted(m['localizations']))}")
+    extra = m.get("extra_captions") or {}
     for k in ("thumbnail", "captions", "playlist"):
         if m.get(k):
             print(f"  {k + ':':12} {m[k]}")
+    for lang, path in extra.items():
+        print(f"  captions {lang}: {path}")
+        if not os.path.isfile(path):
+            errs.append(f"extra_captions.{lang}: file not found: {path}")
     if errs:
         sys.exit("Cannot upload:\n  - " + "\n  - ".join(errs))
     if not args.yes:
@@ -217,10 +244,19 @@ def cmd_upload(args):
         body["snippet"]["defaultAudioLanguage"] = m["language"]
     if m.get("publish_at"):
         body["status"]["publishAt"] = m["publish_at"]
+    body["status"]["containsSyntheticMedia"] = bool(m["ai_content"])
+    parts = ["snippet", "status"]
+    if m.get("paid_promotion") is not None:
+        body["paidProductPlacementDetails"] = {"hasPaidProductPlacement": bool(m["paid_promotion"])}
+        parts.append("paidProductPlacementDetails")
+    if m.get("localizations"):
+        body["localizations"] = {k: {"title": v["title"], "description": v.get("description", "")}
+                                 for k, v in m["localizations"].items()}
+        parts.append("localizations")
 
     client = yt()
     media = MediaFileUpload(args.video, chunksize=8 * 1024 * 1024, resumable=True)
-    req = client.videos().insert(part="snippet,status", body=body, media_body=media)
+    req = client.videos().insert(part=",".join(parts), body=body, media_body=media)
     resp, last, retries = None, -10, 0
     try:
         while resp is None:
@@ -246,6 +282,8 @@ def cmd_upload(args):
         _thumb(client, vid, m["thumbnail"])
     if m.get("captions"):
         _captions(client, vid, m["captions"], m.get("language") or "vi", args.caption_name)
+    for lang, path in (m.get("extra_captions") or {}).items():
+        _captions(client, vid, path, lang, args.caption_name)
     if m.get("playlist"):
         _playlist(client, vid, m["playlist"])
     print(f"Studio: https://studio.youtube.com/video/{vid}/edit")
@@ -311,6 +349,47 @@ def cmd_captions(args):
     _captions(yt(), args.video_id, args.srt, args.lang, args.caption_name)
 
 
+def cmd_localize(args):
+    """Add or replace translated titles/descriptions on an uploaded video. videos.update replaces
+    the whole snippet, so the current snippet is read first and sent back unchanged."""
+    need_file(args.file)
+    with open(args.file, encoding="utf-8") as f:
+        data = json.load(f)
+    locs = data.get("localizations", data)
+    if not isinstance(locs, dict) or not locs:
+        sys.exit('file must be {"en": {"title": "...", "description": "..."}, ...} or meta.json with "localizations"')
+    print(f"Set localized title/description on {args.video_id}: {', '.join(sorted(locs))}")
+    for lang, loc in locs.items():
+        print(f"  {lang}: {loc.get('title', '')[:80]}")
+        if len(loc.get("title", "")) > 100:
+            sys.exit(f"  {lang}: title over 100 chars")
+    if not args.yes:
+        print("Nothing changed. Re-run with --yes once the user approves.")
+        return
+    client = yt()
+    try:
+        cur = client.videos().list(part="snippet,localizations", id=args.video_id).execute()["items"]
+    except Exception as e:
+        api_error(e)
+    if not cur:
+        sys.exit(f"video {args.video_id} not found on this account")
+    sn = cur[0]["snippet"]
+    if not sn.get("defaultLanguage"):
+        if not args.language:
+            sys.exit("This video has no default language set. Pass --language vi (its spoken language).")
+        sn["defaultLanguage"] = args.language
+    merged = dict(cur[0].get("localizations") or {})
+    merged.update({k: {"title": v["title"], "description": v.get("description", "")} for k, v in locs.items()})
+    body = {"id": args.video_id, "localizations": merged,
+            "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage",
+                                           "defaultAudioLanguage") if k in sn}}
+    try:
+        client.videos().update(part="snippet,localizations", body=body).execute()
+    except Exception as e:
+        api_error(e)
+    print(f"Done: {len(merged)} localization(s) on https://youtu.be/{args.video_id}")
+
+
 def cmd_status(args):
     try:
         r = yt().videos().list(part="snippet,status,processingDetails,statistics",
@@ -352,6 +431,8 @@ def main():
     s.add_argument("--category", help="category id (22 People & Blogs, 27 Education, 28 Sci & Tech, 24 Entertainment)")
     s.add_argument("--language", help="e.g. vi, en, ja")
     s.add_argument("--kids", action="store_true", help="declare the video made for kids")
+    s.add_argument("--ai", choices=["yes", "no"], help="realistic AI/altered content (sets status.containsSyntheticMedia)")
+    s.add_argument("--paid", action="store_true", help="contains paid promotion (sponsor, paid product placement)")
     s.add_argument("--thumbnail")
     s.add_argument("--captions", help=".srt to add as captions")
     s.add_argument("--caption-name", default="")
@@ -372,6 +453,13 @@ def main():
     s.add_argument("--caption-name", default="")
     s.add_argument("--yes", action="store_true")
     s.set_defaults(fn=cmd_captions)
+
+    s = sub.add_parser("localize", help="add translated titles/descriptions to an uploaded video")
+    s.add_argument("video_id")
+    s.add_argument("file", help='{"en": {"title": ..., "description": ...}} (yt-localize writes it)')
+    s.add_argument("--language", help="the video's own language, if not set yet (e.g. vi)")
+    s.add_argument("--yes", action="store_true")
+    s.set_defaults(fn=cmd_localize)
 
     s = sub.add_parser("status", help="privacy, processing state, views")
     s.add_argument("video_id")

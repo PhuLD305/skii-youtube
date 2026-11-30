@@ -55,10 +55,12 @@ work/<slug>/
 | 10 | Mô tả, tag | `yt-seo`, chèn khối chapters vào mô tả | |
 | 11 | Giờ đăng | `yt-publish` + `channel.md` | `publish_at` |
 | ⏸ | **Dừng 2** | tiêu đề + thumbnail + mô tả + giờ đăng, một lần | `meta.json` |
+| 11b | Dịch (tùy chọn) | `yt-localize`: phụ đề + tiêu đề/mô tả tiếng Anh vào `meta.json` | `joined.en.srt` |
+| 11c | Kiểm tra chính sách | `yt-policy/policy.py check work/<slug>`; còn BLOCK thì dừng, sửa | |
 | 12 | Kế hoạch đăng | `yt-upload/upload.py upload final.mp4 --meta meta.json` (không `--yes`) | |
 | ⏸ | **Dừng 3** | đưa nguyên kế hoạch, chờ "đăng" rõ ràng | |
 | 13 | Đăng | như bước 12 + `--yes`, `captions` = `joined.vi.srt` | link Studio |
-| 14 | Ghi sổ | thêm dòng vào "Video đã đăng" trong `channel.md`; nhắc đo lại ở giờ 13 (`yt-diagnose`) | |
+| 14 | Ghi sổ | thêm dòng vào "Video đã đăng" trong `channel.md`; giờ 13 xem trong Studio; ngày 3/7/28 đo bằng `yt-analytics video VIDEO_ID` rồi `yt-diagnose` | |
 
 Vì sao thứ tự này:
 - Bước 6 transcribe `joined.mp4`, không phải `raw`: sau khi cắt và ghép, mọi timecode cũ đều sai.
