@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **18 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **20 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -16,6 +16,8 @@ Bộ **18 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và ch�
 
 ### 3. Skill bổ sung trong repo này
 `yt-fetch` — Lấy transcript (`.srt`), danh sách video của kênh và tải video của chính bạn bằng `yt-dlp`, không cần API key. Thay cho `youtube-full` khi chỉ cần các file đầu vào cho các skill khác.
+`yt-video` — Cắt/giữ đoạn theo timecode, ghép intro/outro, chuẩn âm lượng -14 LUFS, nhạc nền (ducking), phụ đề, chụp frame thumbnail bằng `ffmpeg`.
+`yt-upload` — Đăng video qua YouTube Data API v3 (mặc định private, hẹn giờ, thumbnail, caption, playlist). Không có `--yes` thì chỉ in kế hoạch. Setup OAuth xem `SKILL.md`.
 
 ### 4. Skill từ `ZeroPointRepo/youtube-skills`
 `youtube-full` — Lấy transcript, tìm kiếm video, duyệt kênh & playlist qua TranscriptAPI.
