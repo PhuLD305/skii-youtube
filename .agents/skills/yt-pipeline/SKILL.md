@@ -17,6 +17,9 @@ Video dựa trên dữ kiện (lịch sử, kinh tế, địa lý, khoa học k�
 claims, biểu đồ, bản đồ nằm trong `work/<slug>/` cùng file quay; `claims.py check` phải qua trước
 khi quay.
 
+Video dựng bằng hình AI: `yt-style` chọn phong cách và viết prompt cho từng cảnh từ kịch bản
+(`work/<slug>/prompts.txt`); bản đồ và biểu đồ vẫn làm bằng `geo.py` / `chart.py`, không tạo bằng AI.
+
 ## Thư mục làm việc
 
 Mỗi video một thư mục `work/<slug>/` ở gốc project (đã nằm trong `.gitignore`). Mọi file của video

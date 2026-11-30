@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **27 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **28 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -42,3 +42,6 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 `yt-economics` — Video kinh tế: số liệu World Bank (`econ.py`), quy đổi lạm phát và tỷ giá đúng năm, PPP, CAGR, lỗi thường gặp, giới hạn khi nói về đầu tư.
 `yt-geography` — Video địa lý và mọi bản đồ: `geo.py` vẽ bản đồ theo góc nhìn Việt Nam (tự ghi Hoàng Sa, Trường Sa, Biển Đông; inset khi cần), khoảng cách, diện tích, phép chiếu, giấy phép dữ liệu bản đồ.
 `yt-science` — Video khoa học, công nghệ: `sci.py` kiểm bài gốc (DOI/arXiv/PubMed, bị rút, preprint, loại nghiên cứu), mức chắc chắn, rủi ro tương đối/tuyệt đối, thang đo, review công nghệ, chính sách y tế của YouTube.
+
+### 6. Phong cách hình ảnh
+`yt-style` — 300 phong cách hình ảnh/video từ thư viện TungDV AutoFlow & AutoMuse (dùng với sự cho phép của chủ sở hữu). `styles.py` gợi ý phong cách theo chủ đề và ghép prompt chuẩn cho Google Flow (Imagen/Veo) hoặc tool cá nhân từ danh sách cảnh, giữ nhân vật nhất quán. `styles.py sync` cập nhật thư viện.
