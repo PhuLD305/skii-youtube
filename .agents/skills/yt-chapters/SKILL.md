@@ -33,6 +33,12 @@ that section, in the user's voice, three to five words.
 Chapters are also a retention diagnostic: if a section cannot be named in five words, it is two
 sections or it is filler.
 
+## Language
+
+Boundaries work on English and Vietnamese transcripts. For Vietnamese the draft title is the most
+frequent two-syllable phrase in the section (for example "Thức ăn"), which is a better placeholder
+than one syllable but still a draft. Get the transcript from `../yt-fetch/fetch.py transcript URL`.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

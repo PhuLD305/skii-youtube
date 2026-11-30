@@ -21,7 +21,7 @@ python3 hookscore.py --hook "one line"      # score a single one
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
@@ -51,6 +51,13 @@ click the title promised, open a question the viewer cannot close, and prove the
 - the script, beat by beat, with `[ON SCREEN: ...]` on every beat
 - the runtime estimate at 150 words per minute
 - one line naming which formula the winning hook used and why it fits this idea
+
+## Language
+
+`hookscore.py` scores English, Vietnamese (with diacritics) and mixed hooks. The Vietnamese length band is
+13-34 syllables, the same ten seconds of speech as 9-24 English words, and `hooks.json` carries a
+Vietnamese pattern list and an `example_vi` for each formula. The scoring was validated on English
+hooks only; treat Vietnamese scores as a second opinion, not a measurement.
 
 ## The gate
 

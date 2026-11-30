@@ -12,10 +12,18 @@ chapters, which is why this checks instead of trusting.
 Boundaries come from the gaps - the pauses you actually took between sections - scored by how long
 the pause was and how much the vocabulary changes across it. It is a first draft you retitle, not a
 summariser.
+
+English, Vietnamese (with diacritics) and mixed transcripts are supported. Vietnamese draft titles
+are the most frequent two-syllable phrases in the section (for example "thức ăn"), because a single
+Vietnamese syllable is rarely a topic on its own.
 """
 import json, os, re, sys
+from collections import Counter
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
 from deadair import load, parse_ts  # noqa: E402  (same parser, one implementation)
+import ytlang  # noqa: E402
 
 STOP = set("the a an of for to in on and or is are was were be been with this that it as at by from "
            "you your i my we our they them he she but so if then than there here what which who how "
@@ -23,11 +31,30 @@ STOP = set("the a an of for to in on and or is are was were be been with this th
            "can could will would should have has had get got make made go going went one two".split())
 
 def keywords(text):
+    if ytlang.is_vi(text):
+        # Vietnamese syllables are short (2-4 letters), so the English 4-letter floor would drop the topic.
+        return {w for w in ytlang.words(text)
+                if len(w) >= 2 and not w.isdigit() and w not in STOP and w not in ytlang.STOP_VI}
     return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
 
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+def draft_title(text):
+    """A placeholder to retitle: three topic words in English, the top two-syllable phrases in Vietnamese."""
+    if ytlang.is_vi(text):
+        stop = STOP | ytlang.STOP_VI
+        toks = ytlang.words(text)
+        pairs = Counter((a, b) for a, b in zip(toks, toks[1:])
+                        if a not in stop and b not in stop and not a.isdigit() and not b.isdigit())
+        best = [" ".join(p) for p, c in pairs.most_common(2) if c >= 2]
+        if best:
+            return " / ".join(p[:1].upper() + p[1:] for p in best)
+        kw = sorted(keywords(text), key=lambda w: (-text.lower().count(w), w))
+        return " ".join(w[:1].upper() + w[1:] for w in kw[:3]) or "Phần"
+    kw = sorted(keywords(text), key=lambda w: (-text.lower().count(w), w))
+    return " ".join(w.capitalize() for w in kw[:3]) or "Section"
 
 def main():
     a = sys.argv[1:]
@@ -57,14 +84,11 @@ def main():
     for n, t in enumerate(picked):
         end = picked[n + 1] if n + 1 < len(picked) else dur
         text = " ".join(c[2] for c in cues if c[0] >= t and c[1] <= end)
-        kw = [w for w in keywords(text)]
-        kw.sort(key=lambda w: -text.lower().count(w))
-        title = " ".join(w.capitalize() for w in kw[:3]) or "Section"
-        chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": title,
+        chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": draft_title(text),
                          "seconds": round(end - t, 2)})
     ok = len(chapters) >= 3 and chapters[0]["start"] == 0 and all(c["seconds"] >= MIN for c in chapters)
     if as_json:
-        print(json.dumps({"valid": ok, "chapters": chapters}, indent=1)); return
+        print(json.dumps({"valid": ok, "chapters": chapters}, indent=1, ensure_ascii=False)); return
     print()
     for c in chapters: print(f"  {c['label']} {c['draft_title']}")
     print(f"\n  {len(chapters)} chapters"

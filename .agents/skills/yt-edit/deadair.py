@@ -14,8 +14,13 @@ runtime you would land on, and you apply it in whatever editor you use. Nothing 
 """
 import json, os, re, sys
 
-FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
-                         r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
+import ytlang  # English + Vietnamese text helpers
+
+# English and Vietnamese filler, one regex. A cue is filler only when it is NOTHING but these.
+FILLER_ONLY = re.compile(r"^[\s,.\u2026-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
+                         r"actually|you know|i mean|let me see|hold on|" + ytlang.FILLER_ONLY_VI +
+                         r")[\s,.\u2026-]*)+$", re.I)
 
 def parse_ts(s):
     s = s.strip().replace(",", ".")
@@ -23,7 +28,7 @@ def parse_ts(s):
     return int(p[0]) * 3600 + int(p[1]) * 60 + float(p[2]) if len(p) == 3 else int(p[0]) * 60 + float(p[1])
 
 def load(path):
-    raw = open(path, encoding="utf-8", errors="replace").read()
+    raw = ytlang.nfc(open(path, encoding="utf-8-sig", errors="replace").read())
     if path.endswith(".json"):
         d = json.loads(raw)
         segs = d.get("segments", d if isinstance(d, list) else [])
@@ -38,7 +43,11 @@ def load(path):
             cur[2].append(line.strip())
     return [(a, b, " ".join(t)) for a, b, t in cues if t]
 
-def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
+def norm(t):
+    # Letters and spaces only, digits dropped as before. Unicode-aware so a Vietnamese retake
+    # ("Hôm nay mình nói về..." said twice) is compared on its real syllables, not on what is left
+    # after every accented letter is stripped.
+    return re.sub(r"[^\w ]|[\d_]", "", ytlang.nfc(t).lower()).split()
 
 def main():
     a = sys.argv[1:]
@@ -75,7 +84,8 @@ def main():
     removed = sum(c["end"] - c["start"] for c in cuts)
     if as_json:
         print(json.dumps({"source": a[0], "duration": dur, "cuts": cuts,
-                          "removed": round(removed, 3), "out": round(dur - removed, 3)}, indent=1)); return
+                          "removed": round(removed, 3), "out": round(dur - removed, 3)},
+                         indent=1, ensure_ascii=False)); return
     print(f"\n  {a[0]}   {dur:.2f}s in, {len(cues)} cues, dead-air floor {floor}s\n")
     for c in cuts:
         print(f"    {c['kind']:<7} {c['start']:8.2f} -> {c['end']:8.2f}   {c['end']-c['start']:5.2f}s   {c['why']}")

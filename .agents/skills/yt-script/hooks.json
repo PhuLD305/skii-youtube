@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
+ "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against. Patterns and examples cover English and Vietnamese (with diacritics); example_vi is the Vietnamese counterpart of example.",
  "rules": [
   "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
   "One idea. A hook carrying two promises keeps neither.",
@@ -14,11 +14,15 @@
    "name": "The Statistic",
    "shape": "A number the viewer did not know, stated flat, then the consequence.",
    "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
+   "example_vi": "97% người mới làm kênh bỏ cuộc trước video thứ 30. Đây là điều 3% còn lại làm khác.",
    "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
    "match": [
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
-    "\\b\\d{2,}(,\\d{3})+\\b"
+    "\\b\\d{2,}(,\\d{3})+\\b",
+    "\\b\\d+\\s?(trên|/)\\s?\\d+\\b",
+    "\\b\\d{1,3}(\\.\\d{3})+\\b",
+    "\\b\\d+\\s?phần trăm\\b"
    ]
   },
   {
@@ -26,11 +30,15 @@
    "name": "Someone Else's Result",
    "shape": "A named person's outcome, then the mechanism.",
    "example": "This channel went from 400 subscribers to 200,000 in seven months on one format. I mapped it.",
+   "example_vi": "Kênh này đi từ 400 lên 200.000 người đăng ký trong bảy tháng chỉ với một định dạng. Mình đã bóc tách nó.",
    "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
    "match": [
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
-    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b",
+    "\\bkênh này\\b",
+    "\\btừ \\d[\\d.,]* (lên|xuống|đến) \\d",
+    "\\btrong (một|hai|ba|bốn|năm|sáu|bảy|\\d+) (tuần|tháng|năm|ngày)\\b"
    ]
   },
   {
@@ -38,11 +46,15 @@
    "name": "The Mistake",
    "shape": "Name the error the viewer is probably making right now.",
    "example": "Your first 30 seconds are why nobody finishes your videos. It is not the topic.",
+   "example_vi": "30 giây đầu mới là lý do không ai xem hết video của bạn. Không phải chủ đề.",
    "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
    "match": [
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
-    "\\bstop (doing )?\\b"
+    "\\bstop (doing )?\\b",
+    "\\bbạn (đang|vẫn|có thể đang) (làm|mắc)\\b",
+    "\\bsai lầm\\b",
+    "\\bđừng\\b"
    ]
   },
   {
@@ -50,11 +62,15 @@
    "name": "Contrarian Flip",
    "shape": "State the accepted advice, then reject it.",
    "example": "Everyone says post daily. I posted once a week for a year and tripled the channel.",
+   "example_vi": "Ai cũng bảo phải đăng mỗi ngày. Mình đăng mỗi tuần một video suốt một năm và kênh tăng gấp ba.",
    "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
    "match": [
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
-    "\\bnobody (tells|talks about)\\b"
+    "\\bnobody (tells|talks about)\\b",
+    "\\b(ai cũng|mọi người|người ta) (nói|bảo|nghĩ)\\b",
+    "\\b(sai rồi|hoàn toàn sai|là sai)\\b",
+    "\\bkhông ai (nói|kể|bảo) (với )?bạn\\b"
    ]
   },
   {
@@ -62,11 +78,15 @@
    "name": "The Reveal",
    "shape": "Promise a specific thing will be shown, then show it.",
    "example": "I am going to show you the exact prompt, on screen, that wrote this video.",
+   "example_vi": "Mình sẽ cho bạn xem đúng câu lệnh, ngay trên màn hình, đã viết ra video này.",
    "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
    "match": [
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
-    "\\bon screen\\b"
+    "\\bon screen\\b",
+    "\\bmình sẽ (cho|chỉ) (bạn )?(xem|thấy)\\b",
+    "\\btrên màn hình\\b",
+    "\\bđây là (chính xác|đúng)\\b"
    ]
   },
   {
@@ -74,10 +94,14 @@
    "name": "The Superlative",
    "shape": "The single best/worst/fastest of a category.",
    "example": "This is the fastest way to turn one long video into thirty Shorts.",
+   "example_vi": "Đây là cách nhanh nhất để biến một video dài thành ba mươi video ngắn.",
    "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
-    "\\bnumber one\\b"
+    "\\bnumber one\\b",
+    "\\b(nhanh|dễ|tốt|tệ|rẻ) nhất\\b",
+    "\\bduy nhất\\b",
+    "\\bsố một\\b"
    ]
   },
   {
@@ -85,11 +109,15 @@
    "name": "The Clock",
    "shape": "Bound the payoff in time.",
    "example": "In the next six minutes you will have a working title, thumbnail and script for your next video.",
+   "example_vi": "Trong sáu phút tới, bạn sẽ có tiêu đề, thumbnail và kịch bản cho video tuần này.",
    "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
    "match": [
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
-    "\\bunder \\d+\\b"
+    "\\bunder \\d+\\b",
+    "\\btrong (\\d+|vài|một|hai|ba|năm|mười) (giây|phút|giờ|ngày)( tới| tiếp theo| nữa)?\\b",
+    "\\bcuối video\\b",
+    "\\bchỉ (trong|với) \\d+"
    ]
   },
   {
@@ -97,11 +125,15 @@
    "name": "I Tried It",
    "shape": "First-person experiment with a stated cost.",
    "example": "I let an AI run my channel for 30 days. I did not touch the uploads.",
+   "example_vi": "Mình để AI chạy kênh trong 30 ngày. Mình không đụng vào lịch đăng.",
    "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
    "match": [
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
-    "\\bso you don'?t have to\\b"
+    "\\bso you don'?t have to\\b",
+    "\\b(mình|tôi|tui) (đã )?(thử|dành|để|cho)\\b",
+    "\\btrong \\d+ (ngày|tuần|tháng)\\b",
+    "\\bđể bạn (không phải|khỏi)\\b"
    ]
   },
   {
@@ -109,10 +141,12 @@
    "name": "The Question",
    "shape": "Ask the exact question the viewer typed into search.",
    "example": "Why do your videos die at 30 seconds when the topic is fine?",
+   "example_vi": "Tại sao video của bạn chết ở giây thứ 30 dù chủ đề không có vấn đề?",
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
-    "\\?\\s*$"
+    "\\?\\s*$",
+    "^(tại sao|vì sao|làm sao|làm thế nào|có nên|có phải|liệu|bạn có|sao|khi nào|ai|cái gì)\\b"
    ]
   },
   {
@@ -120,11 +154,15 @@
    "name": "Before and After",
    "shape": "Two states, one cut between them.",
    "example": "This was my thumbnail. This is my thumbnail now. Same video, four times the click-through.",
+   "example_vi": "Đây là thumbnail cũ. Và đây là thumbnail bây giờ. Cùng một video, lượt nhấp gấp bốn.",
    "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
    "match": [
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
-    "\\bused to\\b"
+    "\\bused to\\b",
+    "\\btrước\\b.*\\bsau\\b",
+    "\\b(ngày xưa|ngày trước)\\b",
+    "\\bđây là .* và đây là\\b"
    ]
   },
   {
@@ -132,12 +170,15 @@
    "name": "The Teardown",
    "shape": "Take a real thing apart in public.",
    "example": "I pulled the nine most-viewed AI videos of the month and broke down what the titles share.",
+   "example_vi": "Mình lấy chín video AI nhiều view nhất tháng và bóc tách vì sao tiêu đề của chúng chạy.",
    "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
    "match": [
     "\\b(broke|break|breaking) (it )?down\\b",
     "\\bteardown\\b",
     "\\banalys(ed|ed|is|e)\\b",
-    "\\bI pulled\\b"
+    "\\bI pulled\\b",
+    "\\b(phân tích|mổ xẻ|bóc tách|giải mã)\\b",
+    "\\bmình (đã )?(lấy|xem) \\d+"
    ]
   },
   {
@@ -145,11 +186,15 @@
    "name": "The Stack",
    "shape": "Two named tools combined into one outcome.",
    "example": "Claude plus your YouTube Studio export gives you next week's upload schedule in one prompt.",
+   "example_vi": "Claude cộng với báo cáo YouTube Studio cho bạn lịch đăng tuần sau trong một buổi chiều.",
    "fails_when": "Both tools must be nameable and the outcome must need both.",
    "match": [
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
-    "\\btogether\\b"
+    "\\btogether\\b",
+    "\\b\\w+ (cộng|kết hợp|\\+) \\w+\\b",
+    "\\bkết hợp\\b",
+    "\\bcùng nhau\\b"
    ]
   },
   {
@@ -157,12 +202,17 @@
    "name": "The Warning",
    "shape": "A cost the viewer is about to pay.",
    "example": "Do not upload another video until you check this one setting.",
+   "example_vi": "Đừng đăng thêm video nào nữa trước khi bạn kiểm tra đúng một cài đặt này.",
    "fails_when": "If the cost is small the hook is a lie. Reserve it.",
    "match": [
     "\\bdo not\\b",
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
-    "\\bstop\\b"
+    "\\bstop\\b",
+    "\\bđừng\\b",
+    "\\bkhông được\\b",
+    "\\btrước khi bạn\\b",
+    "\\bdừng lại\\b"
    ]
   },
   {
@@ -170,10 +220,12 @@
    "name": "The List",
    "shape": "A counted set, with the count in the first line.",
    "example": "Seven things I would do differently if I started a channel in 2026.",
+   "example_vi": "7 điều mình sẽ làm khác đi nếu bắt đầu lại một kênh vào năm 2026.",
    "fails_when": "The count must be exact and every item must be different in kind.",
    "match": [
     "^\\d+ \\w+",
-    "\\b(here are|these are) \\d+\\b"
+    "\\b(here are|these are) \\d+\\b",
+    "\\b(đây là|sau đây là) \\d+\\b"
    ]
   },
   {
@@ -181,12 +233,17 @@
    "name": "The Receipt",
    "shape": "Show the artifact first, explain second.",
    "example": "This is the analytics page. This video did 40% of the channel's watch time. Here is why.",
+   "example_vi": "Đây là trang thống kê. Video này chiếm 40% thời gian xem của cả kênh. Và đây là lý do.",
    "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
    "match": [
     "\\bthis is (the|my)\\b",
     "\\bscreenshot\\b",
     "\\bproof\\b",
-    "\\breceipts?\\b"
+    "\\breceipts?\\b",
+    "\\bđây là (trang|bảng|ảnh|số liệu)\\b",
+    "\\bảnh chụp màn hình\\b",
+    "\\bbằng chứng\\b",
+    "\\bbiên lai\\b"
    ]
   },
   {
@@ -194,11 +251,14 @@
    "name": "The Insider",
    "shape": "Information from inside a system.",
    "example": "YouTube tells you which videos are underperforming. Almost nobody opens the report.",
+   "example_vi": "YouTube nói cho bạn biết video nào đang tệ. Hầu như không ai mở báo cáo đó.",
    "fails_when": "Do not claim insider access you do not have.",
    "match": [
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
-    "\\bburied\\b"
+    "\\bburied\\b",
+    "\\b(không ai|hầu như không ai|ít người) (biết|mở|dùng|để ý)\\b",
+    "\\b(giấu kín|ẩn giấu)\\b"
    ]
   },
   {
@@ -206,12 +266,17 @@
    "name": "The Impossible Claim",
    "shape": "State something that sounds untrue, then prove it.",
    "example": "You can write, title, thumbnail and schedule a week of videos without opening a single editor.",
+   "example_vi": "Bạn có thể viết, đặt tên, làm thumbnail và hẹn giờ cả tuần video mà không cần mở một tab nào.",
    "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
    "match": [
     "\\bwithout\\b",
     "\\bnever\\b",
     "\\bin one\\b",
-    "\\bzero\\b"
+    "\\bzero\\b",
+    "\\bmà không\\b",
+    "\\bkhông bao giờ\\b",
+    "\\bchỉ (với|trong) một\\b",
+    "\\bkhông cần\\b"
    ]
   },
   {
@@ -219,12 +284,16 @@
    "name": "The Comparison",
    "shape": "Two named options, one winner.",
    "example": "I wrote the same video three ways. One of them held 62% and the other two did not.",
+   "example_vi": "Mình viết cùng một video theo ba cách. Một cách giữ chân 62%, hai cách còn lại thì không.",
    "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
    "match": [
     "\\bvs\\.?\\b",
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
-    "\\bsame .* (three|two) ways\\b"
+    "\\bsame .* (three|two) ways\\b",
+    "\\bvs\\b",
+    "\\b(so với|so sánh)\\b",
+    "\\bcái nào (thắng|hơn)\\b"
    ]
   },
   {
@@ -232,11 +301,15 @@
    "name": "The Origin",
    "shape": "Where a result actually came from.",
    "example": "Every video on this channel starts in the same 12-line file. Here it is.",
+   "example_vi": "Mọi video trên kênh này đều bắt đầu từ cùng một tệp 12 dòng. Đây là tệp đó.",
    "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
    "match": [
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
-    "\\bthe (real )?reason\\b"
+    "\\bthe (real )?reason\\b",
+    "\\bmọi video .* bắt đầu\\b",
+    "\\btất cả (đều )?bắt đầu từ\\b",
+    "\\blý do thật sự\\b"
    ]
   },
   {
@@ -244,12 +317,17 @@
    "name": "The Deadline",
    "shape": "Something is changing on a date.",
    "example": "The old description format stops mattering this month. Here is what replaces it.",
+   "example_vi": "Cách viết mô tả cũ sẽ hết tác dụng trong tháng này. Đây là thứ thay thế nó.",
    "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
    "match": [
     "\\b(this|next) (week|month|year)\\b",
     "\\bis changing\\b",
     "\\bno longer\\b",
-    "\\bas of\\b"
+    "\\bas of\\b",
+    "\\b(tuần|tháng|năm) (này|sau|tới)\\b",
+    "\\bđang thay đổi\\b",
+    "\\bkhông còn\\b",
+    "\\bkể từ\\b"
    ]
   },
   {
@@ -257,11 +335,15 @@
    "name": "The Direct Address",
    "shape": "Name the exact viewer in the first six words.",
    "example": "If you have under a thousand subscribers, this is the only video you need this week.",
+   "example_vi": "Nếu kênh của bạn dưới một nghìn người đăng ký, đây là video duy nhất bạn cần xem tuần này.",
    "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
    "match": [
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
-    "\\byou specifically\\b"
+    "\\byou specifically\\b",
+    "^(nếu bạn|nếu anh|nếu chị)\\b",
+    "\\bdành cho (ai|những người|bạn)\\b",
+    "\\bbạn nào\\b"
    ]
   }
  ]

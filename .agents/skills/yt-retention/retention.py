@@ -73,7 +73,7 @@ def main():
             said[str(c["from"])] = " ".join(near)[:140]
     out = {"points": len(rows), "start": start, "hook_leak": round(hook_leak, 2),
            "end": ys[-1], "cliffs": cliffs, "slide_per_unit": round(slide, 3), "said": said}
-    if as_json: print(json.dumps(out, indent=1)); return
+    if as_json: print(json.dumps(out, indent=1, ensure_ascii=False)); return
     print(f"\n  {files[0]}   {len(rows)} points   {ys[0]:.1f}% -> {ys[-1]:.1f}%\n")
     verdict = "healthy" if hook_leak < 25 else "leaking" if hook_leak < 40 else "severe"
     print(f"  HOOK LEAK   {hook_leak:.1f}% lost in the opening   [{verdict}]")

@@ -14,6 +14,7 @@ An edit decision list from a timestamped transcript. It prints the cuts. You app
 ```bash
 python3 deadair.py transcript.srt              # srt, vtt or whisper json
 python3 deadair.py transcript.srt --floor 0.35 --json
+python3 apply_edl.py video.mp4 cuts.json       # apply the cuts: deadair.py --json > cuts.json first
 ```
 
 No transcript yet? Ask for one, or produce one first - `whisper`, `faster-whisper`, or the caption
@@ -27,7 +28,17 @@ track YouTube generates on an unlisted upload all work. Do not guess at timings.
 - **REPEAT** - a sentence restarted. Compared against the last cue that was actually speech, not
   the literal previous cue, because most retakes have an "um" between the two attempts.
 
-## What it will not do
+Works on English and Vietnamese transcripts (Vietnamese fillers: ừm, ờ, kiểu như, nói chung là...).
+No transcript yet? `../yt-fetch/fetch.py transcript URL` gets one.
+
+## Applying the cuts
+
+`apply_edl.py` applies the list to the real file with ffmpeg in one re-encode pass, so each cut lands
+on the exact frame. The source is never overwritten. `--dry-run` prints the segments it would keep;
+`--kinds DEAD,FILLER` leaves out REPEAT cuts, which are a judgement call and worth a human look.
+Always watch the result: a cut that is right on paper can still clip a breath.
+
+## What `deadair.py` itself will not do
 
 It does not touch media. It has no opinion about your B-roll. A 40% cut on the report is a 40% cut
 of SPEECH, and if the video has a long silent demo in it that number is wrong - check the report

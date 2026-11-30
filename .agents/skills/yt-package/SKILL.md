@@ -19,7 +19,7 @@ python3 title.py titles.txt            # one per line, ranked
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
+1. Read `voice.md` in the project root if it exists, otherwise `~/.claude/youtube/voice.md`; also read `channel.md` if it exists (niche, audience, channel name, test log). That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to
@@ -42,6 +42,13 @@ python3 title.py titles.txt            # one per line, ranked
 Generate ten titles, run them all through `title.py`, show the user the top three with their scores
 and the specific issue on each. For the winner, write the thumbnail brief: the expression, the
 framing, the three words, and what the background has to do to hold contrast at feed size.
+
+## Language
+
+`title.py` handles English, Vietnamese and mixed titles. Lengths are counted after Unicode NFC
+normalisation, and Vietnamese filler syllables (và, của, là, bạn...) are ignored when it checks
+whether the thumbnail repeats the title. Vietnamese syllables count as words on the thumbnail, so
+"BẠN NHẠY CẢM" is three.
 
 ## The gate
 

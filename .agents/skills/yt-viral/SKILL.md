@@ -39,6 +39,12 @@ What to hand back: the top five with their multiples, the formula each used, and
 thing they share. Then the harder line - which of those the user could actually make this week, in
 their voice, with what they have.
 
+## Getting the input
+
+`../yt-fetch/fetch.py channel "https://www.youtube.com/@handle" --limit 30 --out collected.json` writes
+this file for you from the public channel page. Vietnamese titles are matched against the same 21
+formulas as English ones.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

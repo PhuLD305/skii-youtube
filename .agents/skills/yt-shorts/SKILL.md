@@ -30,6 +30,22 @@ reject one without reading the whole transcript.
 - **A loop point**: what the last line sets up so the first line answers it.
 - Vertical framing note - what gets cropped out of a 16:9 frame and whether that matters.
 
+## Cutting them
+Once the user has picked, `make_shorts.py` makes the files:
+
+```bash
+python3 make_shorts.py video.mp4 --spans "00:42-01:20=cat-fall,03:05-03:50" --srt transcript.srt
+python3 make_shorts.py video.mp4 --spans-file picks.json --mode fit
+```
+
+Each span becomes a 1080x1920 mp4 in `shorts_output/` with loudness normalised to -14 LUFS, plus a
+`.srt` shifted so 0:00 is the first frame of the clip. `--mode crop` (default) takes a 9:16 slice,
+`--focus 0..1` moves it left to right; `--mode fit` keeps the whole frame over a blurred copy, which is
+right for screen recordings and charts. Captions are exported, not burned in, because common ffmpeg
+builds (including the Homebrew one) ship without `drawtext`/`subtitles`.
+
+Show the user the planned list (`--dry-run`) before cutting, and check the first frame of each.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
