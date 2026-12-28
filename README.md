@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **35 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **37 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -59,6 +59,10 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 `yt-voice` — Kiểm và làm sạch file thu âm (lọc ồn theo nền đo được, cổng tiếng ồn, nén, -16 LUFS); chuẩn bị kịch bản cho TTS tiếng Việt (số, ngày, đơn vị, viết tắt thành chữ).
 `yt-assemble` — Dựng video từ giọng đọc và cảnh (ảnh AI, clip Veo, biểu đồ, bản đồ): cắt cảnh ở chỗ ngừng câu, zoom/lướt trên ảnh, nhạc nền tự nhỏ khi có lời, -14 LUFS, bản ngang và dọc, có cache để chỉ dựng lại cảnh đã sửa.
 `yt-thumbnail` — Dựng thumbnail 16:9 chữ tiếng Việt (Be Vietnam Pro), bản A/B/C cho Test & Compare, xem thử ở cỡ điện thoại/cột đề xuất và lẫn giữa thumbnail đối thủ.
+
+### 10. Chọn đề tài và kiểm kịch bản
+`yt-trends` — Bắt xu hướng tự động: Google Trends VN, 7 bảng tin RSS, video vượt trội của đối thủ; chấm điểm theo nhu cầu thật (câu hỏi người xem gõ, view tuần này), khoảng trống, độ hợp kênh, rủi ro; viết brief có cổng bắt buộc "góc nhìn riêng"; sổ ý tưởng `ideas.json`; chạy hằng ngày được (launchd).
+`yt-story` — Kiểm kịch bản trước khi quay: chào hỏi thừa, lời hứa của tiêu đề, nhịp hình ảnh, bước ngoặt, vòng lặp mở, câu dài, tường con số; so với video top của đối thủ.
 
 ## Bảo trì
 - `.agents/skills/_lib/ytskills.py` — code dùng chung (tải web khi Python thiếu chứng chỉ SSL, tự cài thư viện qua `uv`, tìm yt-dlp, ffprobe).

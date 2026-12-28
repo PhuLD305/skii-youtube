@@ -10,6 +10,22 @@ description: >-
 Skill điều phối. Nó không có tool riêng; mỗi bước gọi tool của skill khác. Đọc `SKILL.md` của skill
 con **khi tới bước đó**, không nạp hết từ đầu. Đường dẫn tool tính từ `.agents/skills/`.
 
+## Bước 0: chọn đề tài (khi chưa có ý tưởng)
+
+| # | Việc | Skill | Ra |
+|---|---|---|---|
+| 0a | Quét xu hướng và chấm điểm | `yt-trends/trends.py run` (thêm `--comp` nếu đã có `comp.json` của đối thủ) | `work/trends/NGÀY.md` |
+| ⏸ | **Dừng 0** | đưa người dùng top 5-8 chủ đề kèm "vì sao bây giờ" và rủi ro; người dùng chọn một hoặc bỏ hết | |
+| 0b | Brief | `trends.py brief ... N --slug x` | `work/x/brief.md` |
+| 0c | Góc nhìn riêng | người dùng (hoặc agent đề xuất, người dùng duyệt) điền brief; `trends.py brief-check` phải qua | |
+| 0d | Kịch bản | `yt-script`; kiểm bằng `yt-research/claims.py` và **`yt-story check`** (hết FAIL) | `script.md` |
+
+Không viết kịch bản khi `brief-check` còn báo thiếu. Agent **không tự chọn chủ đề và không tự viết
+"Góc nhìn riêng" rồi coi như xong**: đề xuất 2-3 góc, người dùng chọn. Đây là chỗ giữ cho video là
+của kênh (chính sách "inauthentic content": video làm hàng loạt từ trend không được kiếm tiền).
+Mỗi tuần khoảng 1 video theo trend, còn lại là chủ đề bền (`yt-plan`). Sau khi đăng ghi kết quả:
+`trends.py log "chủ đề" --status published --video-id ID`.
+
 ## Trước khi quay
 
 Video dựa trên dữ kiện (lịch sử, kinh tế, địa lý, khoa học kỹ thuật): đọc `yt-research` và skill chủ
@@ -73,7 +89,7 @@ Vì sao thứ tự này:
 
 | # | Việc | Skill | Ra |
 |---|---|---|---|
-| A1 | Kịch bản có `[ON SCREEN]` | `yt-script` (+ `yt-research`, skill chủ đề) | `script.md` |
+| A1 | Kịch bản có `[ON SCREEN]` | `yt-script` (+ `yt-research`, skill chủ đề); kiểm `yt-story check` | `script.md` |
 | A2 | Kịch bản cho giọng AI | `yt-voice prep script.md` | `script.tts.txt` |
 | A3 | Thu âm hoặc tạo giọng TTS, làm sạch | `yt-voice analyze` → `clean` | `voice.clean.wav` |
 | A4 | Timecode lời đọc | `yt-transcribe voice.clean.wav --prompt "..."` | `voice.clean.vi.srt` |
@@ -90,7 +106,7 @@ Sau bước 4, đọc `yt-shorts/SKILL.md`, chọn đoạn từ `raw.vi.srt` (ti
 `make_shorts.py raw.mp4 --spans ... --srt raw.vi.srt --out work/<slug>/shorts`. Mỗi Short đăng
 riêng bằng `yt-upload` (video dọc ≤ 3 phút YouTube tự coi là Short), mỗi cái vẫn qua Dừng 3.
 
-## Ba lần dừng, không hơn
+## Ba lần dừng (và Dừng 0 khi chọn đề tài), không hơn
 
 Ngoài ba chỗ ⏸, cứ làm tiếp, không hỏi xác nhận từng bước. Chỉ dừng thêm khi:
 - một tool báo lỗi mà sửa tham số không hết,

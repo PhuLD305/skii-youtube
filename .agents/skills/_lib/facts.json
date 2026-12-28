@@ -365,5 +365,74 @@
     "50 MB"
    ]
   ]
+ },
+ {
+  "id": "gtrends-rss",
+  "fact": "Google Trends có RSS hằng ngày theo quốc gia (trends.google.com/trending/rss?geo=VN), ~10 truy vấn kèm lượt tìm và bài báo",
+  "source": "https://trends.google.com/trending/rss?geo=VN",
+  "verified": "2026-12-28",
+  "review_days": 90,
+  "where": [
+   [
+    "yt-trends/trends.py",
+    "trends.google.com/trending/rss"
+   ],
+   [
+    "yt-trends/SKILL.md",
+    "Google Trends"
+   ]
+  ]
+ },
+ {
+  "id": "yt-mostpopular",
+  "fact": "videos.list chart=mostPopular từ 21/7/2025 chỉ còn nhạc, phim, game (trang Thịnh hành bị bỏ)",
+  "source": "https://developers.google.com/youtube/data/revision_history",
+  "verified": "2026-12-28",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-trends/SKILL.md",
+    "mostPopular"
+   ]
+  ]
+ },
+ {
+  "id": "wiki-pageviews",
+  "fact": "Wikimedia pageviews REST API (per-article, daily) và opensearch dùng được không cần key, cần User-Agent",
+  "source": "https://wikimedia.org/api/rest_v1/",
+  "verified": "2026-12-28",
+  "review_days": 365,
+  "where": [
+   [
+    "yt-trends/trends.py",
+    "wikimedia.org/api/rest_v1/metrics/pageviews"
+   ]
+  ]
+ },
+ {
+  "id": "yt-suggest",
+  "fact": "Gợi ý tìm kiếm YouTube: suggestqueries.google.com/complete/search?client=firefox&ds=yt",
+  "source": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=test",
+  "verified": "2026-12-28",
+  "review_days": 180,
+  "where": [
+   [
+    "yt-trends/trends.py",
+    "suggestqueries.google.com"
+   ]
+  ]
+ },
+ {
+  "id": "yt-search-week",
+  "fact": "Bộ lọc tìm kiếm YouTube 'tuần này' qua tham số sp=EgIIAw%3D%3D (không có API chính thức; có thể đổi)",
+  "source": "https://www.youtube.com/results?search_query=test&sp=EgIIAw%253D%253D",
+  "verified": "2026-12-28",
+  "review_days": 90,
+  "where": [
+   [
+    "yt-trends/trends.py",
+    "EgIIAw"
+   ]
+  ]
  }
 ]
