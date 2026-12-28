@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import ytskills as Y  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+PLAUSIBLE_NOISE = -38      # dB RMS: a room-noise floor above this is almost always quiet speech in a pause-free file
 ABBR_FILE = os.path.join(HERE, "abbreviations.json")
 
 PRESETS = {
@@ -62,6 +63,8 @@ def stats(path):
     vals = sorted(float(x) for x in re.findall(r"RMS_level=(-?[\d.]+)", w.stdout + w.stderr))
     noise = vals[len(vals) // 10] if len(vals) >= 20 else None
     speech = vals[len(vals) * 9 // 10] if len(vals) >= 20 else None
+    if noise is not None and noise > PLAUSIBLE_NOISE:
+        noise = None          # no real pauses in the file: the quietest windows are quiet speech, not noise
     return {"peak": num("Peak level dB"), "noise": noise, "snr": (speech - noise) if noise is not None else None,
             "rms": num("RMS level dB"),
             "clipped": num("Number of clipped samples")}
@@ -88,6 +91,9 @@ def cmd_analyze(a):
         notes.append("đỉnh chạm 0 dB: có thể đã vỡ tiếng khi thu. Hạ gain micro 6 dB và thu lại đoạn đó nếu nghe rè")
     if st.get("clipped"):
         notes.append(f"{int(st['clipped'])} mẫu bị cắt (clipping)")
+    if st["noise"] is None:
+        notes.append("không có đoạn im lặng đủ dài để đo nền ồn (đọc liền không nghỉ, hoặc nền ồn rất to). "
+                     "Nghe thử đoạn đầu/cuối file; muốn đo chính xác thì thu thêm 3 giây im lặng ở đầu file")
     if st["noise"] is not None:
         nf = st["noise"]
         snr = st["snr"]
@@ -127,9 +133,12 @@ def cmd_clean(a):
     if os.path.exists(out) and not a.force:
         sys.exit(f"{out} exists. Use -o or --force.")
     before = stats(a.file)
-    nf = before["noise"] if before["noise"] is not None else -50
+    measured = before["noise"] is not None
+    nf = before["noise"] if measured else -55
     nf = max(-80, min(-20, nf))
     chain = PRESETS[a.preset].format(nf=f"{nf:.0f}", thr=f"{10 ** ((nf + 10) / 20):.5f}")  # gate 10 dB above the floor
+    if not measured:
+        print("  (không đo được nền ồn: dùng mức mặc định -55 dB, cổng tiếng ồn rất nhẹ)")
     r = subprocess.run([Y.need("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", "-i", a.file, "-vn",
                         "-af", chain, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s24le", out])
     if r.returncode:

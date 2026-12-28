@@ -38,7 +38,7 @@ nhanh gấp nhiều lần), `--force` (cho ghi đè). Mặc định không bao g
 
 - **trim**: re-encode để cắt đúng frame. `--copy` không encode lại (vài giây cho file 1 giờ)
   nhưng chỉ cắt được ở keyframe, lệch tối đa vài giây, và chỉ cho một đoạn.
-- **concat**: clip khác kích thước/fps vẫn ghép được; khung lấy theo clip đầu (hoặc `--size`),
+- **concat**: clip khác kích thước/fps vẫn ghép được; khung lấy theo clip lớn nhất (hoặc `--size`), fps cao nhất,
   clip lệch tỉ lệ được thêm viền đen, không bị kéo méo. Clip không có tiếng được lót im lặng.
 - **loudnorm**: YouTube hạ âm video to hơn -14 LUFS và không nâng video nhỏ hơn. Video chỉ copy,
   không encode lại.

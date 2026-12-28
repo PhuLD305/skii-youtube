@@ -9,18 +9,18 @@ description: >-
 # yt-assemble
 
 ```bash
-python3 assemble.py plan --srt work/x/voice.vi.srt --scenes work/x/images -o work/x/timeline.json
+python3 assemble.py plan --srt work/x/voice.clean.vi.srt --scenes work/x/images -o work/x/timeline.json
 python3 assemble.py check work/x/timeline.json --audio work/x/voice.clean.wav
 python3 assemble.py render work/x/timeline.json --audio work/x/voice.clean.wav --fast -o work/x/draft.mp4
 python3 assemble.py render work/x/timeline.json --audio work/x/voice.clean.wav \
-    --music work/x/bgm.mp3 --subs work/x/voice.vi.srt -o work/x/final.mp4
+    --music work/x/bgm.mp3 --subs work/x/voice.clean.vi.srt -o work/x/final.mp4
 python3 assemble.py render ... --size 1080x1920 -o work/x/short.mp4        # Shorts
 ```
 
 ## Luồng
 
 1. Giọng đọc: thu hoặc TTS → `yt-voice clean` → `voice.clean.wav`.
-2. Timecode: `yt-transcribe voice.clean.wav --prompt "tên riêng"` → `voice.vi.srt`.
+2. Timecode: `yt-transcribe voice.clean.wav --prompt "tên riêng"` → `voice.clean.vi.srt`.
 3. Cảnh: `yt-style scenes` ra prompt có số `[01]`, `[02]`...; tạo hình, lưu tên `01.png`, `02.png`...
    vào `images/`. Biểu đồ (`chart.py`, cả MP4 động) và bản đồ (`geo.py`) đặt cùng thư mục, tên có
    chữ `chart`/`map` (ví dụ `07_chart.png`) để được giữ nguyên khung, không zoom.

@@ -208,8 +208,9 @@ def cmd_concat(args):
         w, _, h = args.size.lower().partition("x")
         W, H = int(w), int(h)
     else:
-        W, H = infos[0]["width"], infos[0]["height"]
-    fps = args.fps or (infos[0]["fps"] or 30)
+        big = max(infos, key=lambda i: i["width"] * i["height"])     # never shrink the main video to match an intro
+        W, H = big["width"], big["height"]
+    fps = args.fps or (max(i["fps"] for i in infos) or 30)
     W, H = W - W % 2, H - H % 2
     print(f"Output frame {W}x{H} @ {fps:g}fps. Clips with another shape are letterboxed, not stretched.")
 
@@ -344,8 +345,8 @@ def main():
 
     s = sub.add_parser("concat", parents=[common], help="join clips end to end")
     s.add_argument("inputs", nargs="+")
-    s.add_argument("--size", help="output WxH (default: first clip's)")
-    s.add_argument("--fps", type=float, help="output fps (default: first clip's)")
+    s.add_argument("--size", help="output WxH (default: the largest clip's)")
+    s.add_argument("--fps", type=float, help="output fps (default: the highest clip fps)")
     s.set_defaults(fn=cmd_concat)
 
     s = sub.add_parser("loudnorm", parents=[common], help="normalise loudness (default -14 LUFS)")
