@@ -4,6 +4,9 @@ Chịu trách nhiệm: **hình đúng, đẹp, nhất quán, không gây hiểu 
 sai chủ quyền, biểu đồ/bản đồ tạo bằng AI, hoặc hình gây hiểu nhầm (ảnh AI trông như tư liệu thật mà
 không nhãn).
 
+
+> **Khi bạn là người làm (lead) của giai đoạn**: đây là danh mục tự kiểm trước khi giao. **Khi bạn là người duyệt**: đây là thứ bạn tìm trong file. Một vai không bao giờ duyệt giai đoạn mình làm (xem `stages.json`: `lead` / `reviewers`).
+
 ## Thiết kế (thiet-ke)
 - [ ] Một phong cách cho cả video (`prompts` sensor liệt kê style); hợp chủ đề (`yt-style suggest`)
 - [ ] Không prompt nào bắt AI vẽ bản đồ, biểu đồ, chữ (`prompts` sensor báo); những cảnh đó làm bằng

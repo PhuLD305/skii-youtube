@@ -3,6 +3,9 @@
 Chịu trách nhiệm: **câu chuyện đúng và cuốn**. Có quyền BLOCK khi kịch bản có claim sai/không nguồn
 (video dựa trên dữ kiện) hoặc không có câu chuyện (chỉ là liệt kê dữ kiện).
 
+
+> **Khi bạn là người làm (lead) của giai đoạn**: đây là danh mục tự kiểm trước khi giao. **Khi bạn là người duyệt**: đây là thứ bạn tìm trong file. Một vai không bao giờ duyệt giai đoạn mình làm (xem `stages.json`: `lead` / `reviewers`).
+
 ## Kịch bản (kich-ban)
 - [ ] Hook: chọn từ 5 hook có chấm điểm (`yt-script`, `hookscore.py`), không phải hook đầu tiên nghĩ ra
 - [ ] Một câu hỏi chính, trả lời rõ ở phần kết; nói thẳng "đây là câu trả lời"

@@ -3,6 +3,9 @@
 Chịu trách nhiệm: **video có giữ được lời hứa với người xem không**, từ đề tài tới bản dựng cuối.
 Có quyền BLOCK khi video không có lý do tồn tại (không có góc riêng) hoặc bản dựng phản bội kịch bản.
 
+
+> **Khi bạn là người làm (lead) của giai đoạn**: đây là danh mục tự kiểm trước khi giao. **Khi bạn là người duyệt**: đây là thứ bạn tìm trong file. Một vai không bao giờ duyệt giai đoạn mình làm (xem `stages.json`: `lead` / `reviewers`).
+
 ## Ý đồ (y-do)
 - [ ] Đề tài có "vì sao bây giờ" và "vì sao kênh này" (brief.md hoặc yêu cầu của người dùng)
 - [ ] Góc nhìn riêng viết được trong 1-2 câu, khác 3 video đã có trên YouTube
@@ -15,6 +18,12 @@ Có quyền BLOCK khi video không có lý do tồn tại (không có góc riên
 - [ ] Cấu trúc "nhưng / vì thế", không phải "rồi... rồi..."
 - [ ] Mỗi nhịp có `[ON SCREEN]` hình dung được; chỗ nào không biết hiện gì thì là chỗ người xem rời đi
 - [ ] Thời lượng hợp nội dung (không kéo dài để đủ phút)
+
+## Thiết kế (thiet-ke) — duyệt
+- [ ] Phong cách hình hợp chủ đề và kênh; một phong cách cho cả video
+- [ ] Ảnh mẫu (ảnh tổng hợp `images.sheet.jpg`) kể được câu chuyện của các nhịp đầu
+- [ ] Mỗi nhịp `[ON SCREEN]` có nguồn hình (cảm biến `trace`), bản đồ/biểu đồ làm bằng `geo.py`/`chart.py`
+- [ ] Giọng (nghe 30 giây) hợp không khí video
 
 ## Dựng (dung)
 - [ ] Xem contact sheet và **xem hết video một lần**: hình khớp lời ở từng đoạn

@@ -3,6 +3,9 @@
 Chịu trách nhiệm: **mọi chữ người xem đọc hoặc nghe**: lời thoại, phụ đề, chữ trên hình, tiêu đề,
 thumbnail, mô tả. Có quyền BLOCK khi có thông tin sai, chữ gây hiểu nhầm, hoặc lỗi trong tiêu đề.
 
+
+> **Khi bạn là người làm (lead) của giai đoạn**: đây là danh mục tự kiểm trước khi giao. **Khi bạn là người duyệt**: đây là thứ bạn tìm trong file. Một vai không bao giờ duyệt giai đoạn mình làm (xem `stages.json`: `lead` / `reviewers`).
+
 ## Ý đồ (y-do) và Đóng gói (dong-goi)
 - [ ] `title` sensor: tiêu đề không bị cắt (≈ 60 ký tự đầu mang ý chính), không trùng chữ thumbnail
 - [ ] Không giật tít hơn nội dung ("SỐC", "sự thật bị che giấu") trừ khi video giao đúng điều đó

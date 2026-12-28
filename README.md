@@ -92,7 +92,7 @@ Không có trong git (tự tạo khi dùng, nằm trong `work/`, `lessons.md`, `
 `yt-story` — Kiểm kịch bản trước khi quay: chào hỏi thừa, lời hứa của tiêu đề, nhịp hình ảnh, bước ngoặt, vòng lặp mở, câu dài, tường con số; so với video top của đối thủ.
 
 ### 11. Kiểm duyệt
-`yt-studio` — Vòng đời video kiểu AI-DLC: 7 giai đoạn, 6 vai duyệt (đạo diễn, biên kịch, giọng nói, hình ảnh, bản quyền, câu chữ), cảm biến tự động trên từng giai đoạn, cổng chỉ mở khi mọi vai PASS, phiếu duyệt gắn vân tay file (file đổi thì duyệt lại), nhật ký kiểm toán, `lessons.md` học qua từng video.
+`yt-studio` — Vòng đời video kiểu AI-DLC (đối chiếu aidlc-workflows v2.12.0): 7 giai đoạn, mỗi giai đoạn một vai làm và các vai khác duyệt độc lập qua packet giao cho sub-agent (đạo diễn, biên kịch, giọng nói, hình ảnh, bản quyền, câu chữ, dựng phim); cảm biến chặn/advisory có timeout, cảm biến `trace` kiểm các file còn khớp nhau; vòng duyệt adversarial tối đa 3 lượt rồi chuyển lên người; 3 phạm vi `nhanh` / `chuan` / `tai-lieu`; quay lại có giới hạn với re-verify; `STATUS.md` tự sinh; nghi thức rút bài học thành luật hoặc cảm biến (`lessons.md`, `learned-sensors.json`); nhật ký kiểm toán.
 
 ## Bảo trì
 - `.agents/skills/_lib/ytskills.py` — code dùng chung (tải web khi Python thiếu chứng chỉ SSL, tự cài thư viện qua `uv`, tìm yt-dlp, ffprobe).

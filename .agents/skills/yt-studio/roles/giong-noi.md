@@ -3,6 +3,9 @@
 Chịu trách nhiệm: **người xem nghe rõ, dễ chịu, đúng**. Có quyền BLOCK khi tiếng vỡ, ồn che lời,
 hoặc giọng AI đọc sai tên/số làm sai nội dung.
 
+
+> **Khi bạn là người làm (lead) của giai đoạn**: đây là danh mục tự kiểm trước khi giao. **Khi bạn là người duyệt**: đây là thứ bạn tìm trong file. Một vai không bao giờ duyệt giai đoạn mình làm (xem `stages.json`: `lead` / `reviewers`).
+
 ## Kịch bản (kich-ban)
 - [ ] `pace` sensor: thời lượng dự kiến hợp mục tiêu; không câu nào > 35 từ
 - [ ] Từ khó đọc, tên nước ngoài, từ viết tắt: có cách đọc (thêm vào `yt-voice/abbreviations.json`)

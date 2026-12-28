@@ -3,6 +3,9 @@
 Chịu trách nhiệm: **video không bị gậy, không bị Content ID, không vi phạm luật**. Có quyền BLOCK với
 mọi tài sản không rõ giấy phép và mọi BLOCK của `yt-policy`.
 
+
+> **Khi bạn là người làm (lead) của giai đoạn**: đây là danh mục tự kiểm trước khi giao. **Khi bạn là người duyệt**: đây là thứ bạn tìm trong file. Một vai không bao giờ duyệt giai đoạn mình làm (xem `stages.json`: `lead` / `reviewers`).
+
 ## Kịch bản (kich-ban)
 - [ ] `policy` sensor không BLOCK ở phần chữ (y tế, tài chính, Biển Đông, nội dung trẻ em)
 - [ ] Trích dẫn dài của tác phẩm có bản quyền: chỉ đoạn ngắn, có bình luận, có nguồn

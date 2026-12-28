@@ -15,3 +15,4 @@ work/
 # Per-channel learning (yt-studio, yt-trends); remove these lines to share them
 lessons.md
 ideas.json
+learned-sensors.json

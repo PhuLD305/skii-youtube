@@ -1,114 +1,194 @@
 {
  "roles": {
-  "dao-dien":   {"name": "Đạo diễn",              "file": "roles/dao-dien.md"},
-  "bien-kich":  {"name": "Biên kịch",             "file": "roles/bien-kich.md"},
-  "giong-noi":  {"name": "Giám sát giọng nói",    "file": "roles/giong-noi.md"},
-  "hinh-anh":   {"name": "Giám sát hình ảnh",     "file": "roles/hinh-anh.md"},
-  "ban-quyen":  {"name": "Giám sát bản quyền",    "file": "roles/ban-quyen.md"},
-  "cau-chu":    {"name": "Biên tập câu chữ",      "file": "roles/cau-chu.md"}
+  "dao-dien":  {"name": "Đạo diễn",           "file": "roles/dao-dien.md"},
+  "bien-kich": {"name": "Biên kịch",          "file": "roles/bien-kich.md"},
+  "giong-noi": {"name": "Giám sát giọng nói", "file": "roles/giong-noi.md"},
+  "hinh-anh":  {"name": "Giám sát hình ảnh",  "file": "roles/hinh-anh.md"},
+  "ban-quyen": {"name": "Giám sát bản quyền", "file": "roles/ban-quyen.md"},
+  "cau-chu":   {"name": "Biên tập câu chữ",   "file": "roles/cau-chu.md"},
+  "dung-phim": {"name": "Dựng phim",          "file": "roles/dung-phim.md"}
  },
  "types": {
   "A": ["y-do", "kich-ban", "thiet-ke", "dung", "dong-goi", "phat-hanh", "van-hanh"],
   "Q": ["y-do", "kich-ban", "thiet-ke", "dung", "dong-goi", "phat-hanh", "van-hanh"],
   "S": ["y-do", "dung", "dong-goi", "phat-hanh", "van-hanh"]
  },
+ "default_scope": {"A": "chuan", "Q": "chuan", "S": "nhanh"},
+ "scopes": {
+  "nhanh": {
+   "name": "Nhanh (Short, tin nóng, thử nghiệm)",
+   "human_gates": ["y-do"],
+   "review": {"auto": "advisory", "human": "advisory"},
+   "roles": "core", "max_rounds": 1, "dispatch": "inline-ok", "optional": ["thiet-ke", "van-hanh"],
+   "note": "bỏ Dừng 1 và 2 (như khi người dùng nói 'không cần hỏi'); Dừng 3 vẫn giữ"
+  },
+  "chuan": {
+   "name": "Chuẩn (video dài thường)",
+   "human_gates": ["y-do", "thiet-ke", "dong-goi"],
+   "review": {"auto": "adversarial", "human": "advisory"},
+   "roles": "all", "max_rounds": 3, "dispatch": "subagent", "optional": [],
+   "note": "đúng ba chỗ dừng của AGENTS.md"
+  },
+  "tai-lieu": {
+   "name": "Tài liệu (video đầu tư, chủ đề nhạy cảm)",
+   "human_gates": ["y-do", "kich-ban", "thiet-ke", "dung", "dong-goi"],
+   "review": {"auto": "adversarial", "human": "adversarial"},
+   "roles": "all", "max_rounds": 3, "dispatch": "subagent", "optional": [],
+   "note": "người dùng chọn rõ: thêm cổng người ở kịch bản và dựng"
+  }
+ },
+ "max_loopbacks": 3,
  "stages": {
   "y-do": {
-   "name": "Ý đồ", "agents_md": "Pha 1 (1.2, 1.3)", "gate": "human",
-   "gate_note": "người dùng chọn đề tài và góc nhìn riêng (điều kiện của bước 1.2)",
+   "name": "Ý đồ", "agents_md": "Pha 1 (1.1-1.3)", "gate": "human",
+   "gate_note": "người dùng chọn đề tài và góc nhìn riêng",
+   "lead": "dao-dien", "support": [], "reviewers": ["cau-chu", "bien-kich"], "core": ["cau-chu"],
    "artifacts": {"all": ["package.md"], "optional": ["brief.md"]},
-   "roles": ["dao-dien", "cau-chu"],
+   "steps": [
+    {"id": "1.1", "label": "channel.md đủ ngách/khán giả", "file": "../../channel.md"},
+    {"id": "1.2", "label": "brief.md (yt-trends) / research.md", "file": "brief.md|research.md", "optional": true},
+    {"id": "1.3", "label": "package.md (tiêu đề + chữ thumbnail nháp)", "file": "package.md"}
+   ],
    "sensors": [
-    {"id": "brief", "roles": ["dao-dien"], "hard": true, "optional": true, "needs": ["brief.md"],
+    {"id": "brief", "roles": ["bien-kich"], "severity": "blocking", "optional": true, "needs": ["brief.md"], "timeout": 30,
      "cmd": "python3 {S}/yt-trends/trends.py brief-check {W}/brief.md"},
-    {"id": "title", "roles": ["cau-chu", "dao-dien"], "needs_state": ["title"],
+    {"id": "title", "roles": ["cau-chu"], "needs_state": ["title"], "timeout": 30,
      "cmd": "python3 {S}/yt-package/title.py --title {title} --thumb {thumb}"}
    ]
   },
   "kich-ban": {
    "name": "Kịch bản", "agents_md": "Pha 2 (2.1-2.4, cổng claims)", "gate": "auto",
-   "gate_note": "tự qua khi mọi vai PASS và cảm biến cứng đạt; có lỗi thì quay lại sửa",
+   "gate_note": "mọi vai PASS, cảm biến chặn đạt",
+   "lead": "bien-kich", "support": [], "reviewers": ["dao-dien", "cau-chu", "ban-quyen", "giong-noi"], "core": ["dao-dien", "cau-chu"],
    "artifacts": {"all": ["script.md"], "factual": ["script.claims.json"]},
-   "roles": ["bien-kich", "dao-dien", "cau-chu", "ban-quyen"],
+   "steps": [
+    {"id": "2.1", "label": "nguồn (sources.md, research.md hoặc nguồn trong script.claims.json)", "file": "sources.md|research.md|script.claims.json", "factual": true},
+    {"id": "2.2", "label": "script.md", "file": "script.md"},
+    {"id": "2.2b", "label": "story.py check (cảm biến story)", "file": null},
+    {"id": "2.3", "label": "script.claims.json", "file": "script.claims.json", "factual": true},
+    {"id": "2.4", "label": "biểu đồ / bản đồ", "file": "images/*_chart*|images/*_map*", "optional": true}
+   ],
    "sensors": [
-    {"id": "story", "roles": ["bien-kich", "dao-dien"], "needs": ["script.md"], "needs_state": ["title"],
+    {"id": "story", "roles": ["dao-dien", "giong-noi"], "needs": ["script.md"], "needs_state": ["title"], "fire_on": ["gate", "write"], "timeout": 60,
      "cmd": "python3 {S}/yt-story/story.py check {W}/script.md --title {title}"},
-    {"id": "claims", "roles": ["bien-kich", "cau-chu"], "hard_if": "factual", "needs": ["script.md"],
+    {"id": "claims", "roles": ["cau-chu", "dao-dien"], "severity": "blocking_if_factual", "needs": ["script.md"], "fire_on": ["gate", "write"], "timeout": 60,
      "cmd": "python3 {S}/yt-research/claims.py check {W}/script.md"},
-    {"id": "pace", "roles": ["cau-chu", "giong-noi"], "needs": ["script.md"],
+    {"id": "pace", "roles": ["giong-noi", "cau-chu"], "needs": ["script.md"], "fire_on": ["gate", "write"], "timeout": 30,
      "cmd": "python3 {S}/yt-voice/voice.py pace {W}/script.md"},
-    {"id": "policy", "roles": ["ban-quyen", "cau-chu"], "needs": ["script.md"],
-     "cmd": "python3 {S}/yt-policy/policy.py check {W}"}
+    {"id": "policy", "roles": ["ban-quyen"], "needs": ["script.md"], "timeout": 120,
+     "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
+    {"id": "trace", "roles": ["dao-dien", "cau-chu"], "severity": "blocking", "needs": ["script.md"], "timeout": 60,
+     "cmd": "python3 {S}/yt-studio/trace.py {W} --stage kich-ban --type {type} --title {title}"}
    ]
   },
   "thiet-ke": {
    "name": "Thiết kế hình và tiếng", "agents_md": "Pha 3, tới Dừng 1", "gate": "human",
    "gate_note": "Dừng 1: duyệt phong cách + ảnh mẫu (A) hoặc tư liệu quay (Q)",
-   "artifacts": {"A": ["prompts.txt|prompts.jsonl", "voice.clean.wav"], "Q": ["raw.mp4"]},
-   "roles": ["hinh-anh", "giong-noi", "ban-quyen"],
+   "lead": "hinh-anh", "support": [], "reviewers": ["dao-dien", "giong-noi", "ban-quyen"], "core": ["giong-noi", "ban-quyen"],
+   "artifacts": {"A": ["prompts.txt|prompts.jsonl", "voice.clean.wav", "assets.md"], "Q": ["raw.mp4", "assets.md"]},
+   "steps": [
+    {"id": "A1", "label": "script.tts.txt", "file": "script.tts.txt", "type": ["A"]},
+    {"id": "A2", "label": "voice.clean.wav", "file": "voice.clean.wav", "type": ["A"]},
+    {"id": "A3", "label": "voice.clean.vi.srt", "file": "voice.clean.vi.srt", "type": ["A"]},
+    {"id": "A4", "label": "prompts.txt / prompts.jsonl", "file": "prompts.txt|prompts.jsonl", "type": ["A"]},
+    {"id": "A5", "label": "images/ (ảnh mẫu, rồi cả bộ)", "file": "images/*", "type": ["A"]},
+    {"id": "Q1", "label": "raw.mp4", "file": "raw.mp4", "type": ["Q"]},
+    {"id": "tài sản", "label": "assets.md (nguồn + giấy phép)", "file": "assets.md"}
+   ],
    "sensors": [
-    {"id": "voice", "roles": ["giong-noi"], "type": "A", "needs": ["voice.clean.wav"],
+    {"id": "voice", "roles": ["giong-noi"], "type": "A", "needs": ["voice.clean.wav"], "timeout": 300,
      "cmd": "python3 {S}/yt-voice/voice.py analyze {W}/voice.clean.wav"},
-    {"id": "prompts", "roles": ["hinh-anh", "ban-quyen"], "type": "A", "hard": true, "internal": "prompts"},
-    {"id": "samples", "roles": ["hinh-anh"], "type": "A", "internal": "images"},
-    {"id": "raw-info", "roles": ["hinh-anh"], "type": "Q", "needs": ["raw.mp4"],
+    {"id": "prompts", "roles": ["dao-dien", "ban-quyen"], "type": "A", "severity": "blocking", "internal": "prompts"},
+    {"id": "samples", "roles": ["dao-dien"], "type": "A", "internal": "images"},
+    {"id": "raw-info", "roles": ["dao-dien"], "type": "Q", "needs": ["raw.mp4"], "timeout": 60,
      "cmd": "python3 {S}/yt-video/video.py info {W}/raw.mp4"},
-    {"id": "raw-voice", "roles": ["giong-noi"], "type": "Q", "needs": ["raw.mp4"],
+    {"id": "raw-voice", "roles": ["giong-noi"], "type": "Q", "needs": ["raw.mp4"], "timeout": 300,
      "cmd": "python3 {S}/yt-voice/voice.py analyze {W}/raw.mp4"},
-    {"id": "raw-sheet", "roles": ["hinh-anh"], "type": "Q", "internal": "contact:raw.mp4"},
-    {"id": "assets", "roles": ["ban-quyen"], "hard": true, "internal": "assets"}
+    {"id": "raw-sheet", "roles": ["dao-dien"], "type": "Q", "internal": "contact:raw.mp4"},
+    {"id": "assets", "roles": ["ban-quyen"], "severity": "blocking", "internal": "assets"},
+    {"id": "trace", "roles": ["dao-dien"], "severity": "blocking", "type": "A", "needs": ["script.md"], "timeout": 60,
+     "cmd": "python3 {S}/yt-studio/trace.py {W} --stage thiet-ke --type {type} --title {title}"}
    ]
   },
   "dung": {
    "name": "Dựng", "agents_md": "Pha 3, tới final.mp4", "gate": "auto",
-   "gate_note": "tự qua khi mọi vai PASS và cảm biến cứng đạt",
+   "gate_note": "mọi vai PASS, cảm biến chặn đạt",
+   "lead": "dung-phim", "support": [], "reviewers": ["dao-dien", "hinh-anh", "giong-noi", "cau-chu", "ban-quyen"], "core": ["dao-dien", "ban-quyen"],
    "artifacts": {"all": ["final.mp4"], "A": ["timeline.json"]},
-   "roles": ["dao-dien", "hinh-anh", "giong-noi", "cau-chu", "ban-quyen"],
+   "steps": [
+    {"id": "A6", "label": "timeline.json", "file": "timeline.json", "type": ["A"]},
+    {"id": "Q2", "label": "raw.vi.srt", "file": "raw.vi.srt", "type": ["Q"]},
+    {"id": "Q3", "label": "cuts.json", "file": "cuts.json", "type": ["Q"]},
+    {"id": "Q4", "label": "raw.cut.mp4", "file": "raw.cut.mp4", "type": ["Q"]},
+    {"id": "Q5", "label": "joined.mp4 (intro/outro)", "file": "joined.mp4", "type": ["Q"], "optional": true},
+    {"id": "Q6", "label": "joined.vi.srt", "file": "joined.vi.srt", "type": ["Q"]},
+    {"id": "S", "label": "shorts/", "file": "shorts/*", "type": ["S"]},
+    {"id": "out", "label": "final.mp4", "file": "final.mp4"}
+   ],
    "sensors": [
-    {"id": "timeline", "roles": ["dao-dien"], "type": "A", "hard": true, "needs": ["timeline.json", "voice.clean.wav"],
+    {"id": "timeline", "roles": ["dao-dien"], "type": "A", "severity": "blocking", "needs": ["timeline.json", "voice.clean.wav"], "timeout": 60,
      "cmd": "python3 {S}/yt-assemble/assemble.py check {W}/timeline.json --audio {W}/voice.clean.wav"},
-    {"id": "final-info", "roles": ["hinh-anh", "dao-dien"], "needs": ["final.mp4"],
+    {"id": "final-info", "roles": ["hinh-anh", "dao-dien"], "needs": ["final.mp4"], "timeout": 60,
      "cmd": "python3 {S}/yt-video/video.py info {W}/final.mp4"},
     {"id": "final-sheet", "roles": ["hinh-anh", "dao-dien"], "internal": "contact:final.mp4"},
-    {"id": "final-audio", "roles": ["giong-noi"], "needs": ["final.mp4"],
+    {"id": "final-audio", "roles": ["giong-noi"], "needs": ["final.mp4"], "timeout": 300,
      "cmd": "python3 {S}/yt-voice/voice.py analyze {W}/final.mp4"},
-    {"id": "subs", "roles": ["cau-chu"], "needs_any": ["joined.vi.srt", "voice.clean.vi.srt"],
+    {"id": "subs", "roles": ["cau-chu"], "needs_any": ["joined.vi.srt", "voice.clean.vi.srt"], "timeout": 30,
      "cmd": "python3 {S}/yt-localize/localize.py check-srt {srt} --lang vi"},
-    {"id": "policy", "roles": ["ban-quyen"], "cmd": "python3 {S}/yt-policy/policy.py check {W}"}
+    {"id": "policy", "roles": ["ban-quyen"], "timeout": 120, "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
+    {"id": "trace", "roles": ["dao-dien", "hinh-anh"], "severity": "blocking", "needs": ["final.mp4"], "timeout": 120,
+     "cmd": "python3 {S}/yt-studio/trace.py {W} --stage dung --type {type} --title {title}"}
    ]
   },
   "dong-goi": {
    "name": "Đóng gói", "agents_md": "Pha 4 + cổng chính sách, tới Dừng 2", "gate": "human",
    "gate_note": "Dừng 2: tiêu đề + thumbnail + mô tả + giờ đăng, một lần",
+   "lead": "cau-chu", "support": [], "reviewers": ["dao-dien", "hinh-anh", "ban-quyen"], "core": ["dao-dien", "ban-quyen"],
    "artifacts": {"all": ["meta.json"]},
-   "roles": ["cau-chu", "hinh-anh", "ban-quyen", "dao-dien"],
+   "steps": [
+    {"id": "4.1", "label": "chapters trong mô tả", "file": null},
+    {"id": "4.3", "label": "thumbnail", "file": "thumb*.jpg|thumb*.png"},
+    {"id": "4.4", "label": "meta.json (tiêu đề, mô tả, tag, giờ đăng)", "file": "meta.json"}
+   ],
    "sensors": [
-    {"id": "title", "roles": ["cau-chu", "dao-dien"], "needs": ["meta.json"],
+    {"id": "title", "roles": ["dao-dien"], "needs": ["meta.json"], "timeout": 30,
      "cmd": "python3 {S}/yt-package/title.py --title {meta_title} --thumb {thumb}"},
-    {"id": "thumb", "roles": ["hinh-anh", "dao-dien"], "needs_meta": ["thumbnail"],
+    {"id": "thumb", "roles": ["hinh-anh", "dao-dien"], "needs_meta": ["thumbnail"], "timeout": 180,
      "cmd": "python3 {S}/yt-thumbnail/thumb.py check {thumbnail} --title {meta_title}"},
-    {"id": "policy", "roles": ["ban-quyen", "cau-chu"], "hard": true, "needs": ["meta.json"],
+    {"id": "policy", "roles": ["ban-quyen"], "severity": "blocking", "needs": ["meta.json"], "timeout": 120,
      "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
-    {"id": "upload-plan", "roles": ["cau-chu"], "hard": true, "needs": ["meta.json", "final.mp4"],
-     "cmd": "python3 {S}/yt-upload/upload.py upload {W}/final.mp4 --meta {W}/meta.json"}
+    {"id": "upload-plan", "roles": ["dao-dien"], "severity": "blocking", "needs": ["meta.json", "final.mp4"], "timeout": 120,
+     "cmd": "python3 {S}/yt-upload/upload.py upload {W}/final.mp4 --meta {W}/meta.json"},
+    {"id": "trace", "roles": ["dao-dien", "ban-quyen"], "severity": "blocking", "needs": ["meta.json"], "timeout": 120,
+     "cmd": "python3 {S}/yt-studio/trace.py {W} --stage dong-goi --type {type} --title {title} {factual_flag}"}
    ]
   },
   "phat-hanh": {
    "name": "Phát hành", "agents_md": "Pha 5, Dừng 3", "gate": "publish",
    "gate_note": "Dừng 3: người dùng nói rõ \"đăng\"; chỉ yt-upload --yes sau đó",
+   "lead": null, "support": [], "reviewers": [], "core": [],
    "artifacts": {"all": ["final.mp4", "meta.json"]},
-   "roles": [],
+   "steps": [
+    {"id": "5.1", "label": "dịch", "file": "*.en.srt", "optional": true},
+    {"id": "5.3", "label": "đã đăng (ghi link vào STATUS bằng studio.py set ... url=)", "file": null}
+   ],
    "sensors": [
-    {"id": "policy", "roles": [], "hard": true, "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
-    {"id": "upload-plan", "roles": [], "hard": true, "needs": ["meta.json", "final.mp4"],
-     "cmd": "python3 {S}/yt-upload/upload.py upload {W}/final.mp4 --meta {W}/meta.json"}
+    {"id": "policy", "roles": [], "severity": "blocking", "timeout": 120, "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
+    {"id": "upload-plan", "roles": [], "severity": "blocking", "needs": ["meta.json", "final.mp4"], "timeout": 120,
+     "cmd": "python3 {S}/yt-upload/upload.py upload {W}/final.mp4 --meta {W}/meta.json"},
+    {"id": "trace", "roles": [], "severity": "blocking", "timeout": 120,
+     "cmd": "python3 {S}/yt-studio/trace.py {W} --stage phat-hanh --type {type} --title {title} {factual_flag}"}
    ]
   },
   "van-hanh": {
    "name": "Vận hành", "agents_md": "Pha 6", "gate": "none",
-   "gate_note": "đo ngày 3/7/28, họp rút kinh nghiệm, ghi luật mới vào lessons.md",
+   "gate_note": "đo ngày 3/7/28, ghi bài học (studio.py learn)",
+   "lead": "dao-dien", "support": [], "reviewers": [], "core": [],
    "artifacts": {"all": []},
-   "roles": ["dao-dien"],
+   "steps": [
+    {"id": "6.1", "label": "dòng trong 'Video đã đăng' của channel.md", "file": null},
+    {"id": "6.3", "label": "đo ngày 3 / 7 / 28 (yt-analytics → yt-diagnose)", "file": null}
+   ],
    "sensors": []
   }
  }

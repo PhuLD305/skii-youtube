@@ -152,9 +152,9 @@ def problems(e):
 
 def cmd_check(a):
     path = ledger_path(a.script, a.ledger)
-    led = load(path)
-    if not led:
+    if not os.path.exists(path):
         sys.exit(f"No ledger at {path}. Run: python3 claims.py extract {a.script}")
+    led = load(path)
     current = {norm(t) for _, t in sentences(a.script)}
     stale = [e for e in led if norm(e["text"]) not in current]
     untracked = [(n, t) for n, t in sentences(a.script) if kinds(t)
