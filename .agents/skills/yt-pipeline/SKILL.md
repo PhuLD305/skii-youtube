@@ -10,20 +10,24 @@ description: >-
 Skill điều phối. Nó không có tool riêng; mỗi bước gọi tool của skill khác. Đọc `SKILL.md` của skill
 con **khi tới bước đó**, không nạp hết từ đầu. Đường dẫn tool tính từ `.agents/skills/`.
 
-## Bước 0: chọn đề tài (khi chưa có ý tưởng)
+## Chọn đề tài (bước 1.2 của AGENTS.md, khi chưa có ý tưởng)
 
-| # | Việc | Skill | Ra |
+Luật thứ tự và các cổng nằm ở `AGENTS.md` ở gốc repo; file này chỉ là bảng lệnh chi tiết.
+
+| # | Việc | Lệnh | Ra |
 |---|---|---|---|
-| 0a | Quét xu hướng và chấm điểm | `yt-trends/trends.py run` (thêm `--comp` nếu đã có `comp.json` của đối thủ) | `work/trends/NGÀY.md` |
-| ⏸ | **Dừng 0** | đưa người dùng top 5-8 chủ đề kèm "vì sao bây giờ" và rủi ro; người dùng chọn một hoặc bỏ hết | |
-| 0b | Brief | `trends.py brief ... N --slug x` | `work/x/brief.md` |
-| 0c | Góc nhìn riêng | người dùng (hoặc agent đề xuất, người dùng duyệt) điền brief; `trends.py brief-check` phải qua | |
-| 0d | Kịch bản | `yt-script`; kiểm bằng `yt-research/claims.py` và **`yt-story check`** (hết FAIL) | `script.md` |
+| 1.2a | Quét xu hướng và chấm điểm | `yt-trends/trends.py run` (thêm `--comp` nếu đã có `comp.json` của đối thủ) | `work/trends/NGÀY.md` |
+| 1.2b | Đưa người dùng top 5-8 chủ đề kèm "vì sao bây giờ" và rủi ro; người dùng chọn một hoặc bỏ hết | | |
+| 1.2c | Brief | `trends.py brief ... N --slug <slug>` | `work/<slug>/brief.md` |
+| 1.2d | Góc nhìn riêng | agent đề xuất 2-3 góc, **người dùng chọn và duyệt**, rồi điền brief; `trends.py brief-check` phải qua | |
+| 2.2b | Sau khi có kịch bản | `yt-story/story.py check script.md --title "..."` (hết FAIL) | |
 
-Không viết kịch bản khi `brief-check` còn báo thiếu. Agent **không tự chọn chủ đề và không tự viết
-"Góc nhìn riêng" rồi coi như xong**: đề xuất 2-3 góc, người dùng chọn. Đây là chỗ giữ cho video là
-của kênh (chính sách "inauthentic content": video làm hàng loạt từ trend không được kiếm tiền).
-Mỗi tuần khoảng 1 video theo trend, còn lại là chủ đề bền (`yt-plan`). Sau khi đăng ghi kết quả:
+1.2b và 1.2d là việc cần người quyết định nên **không thể bỏ qua**: đây không phải một chỗ dừng thứ tư
+mà là điều kiện của bước 1.2 (không có đề tài/góc do người dùng chọn thì chưa có gì để làm tiếp). Nếu
+người dùng đã đưa sẵn đề tài và góc nhìn thì bỏ qua cả bước này và ghi thẳng vào `brief.md`.
+Agent không tự chọn chủ đề và không tự viết "Góc nhìn riêng" rồi coi như xong. Lý do: chính sách
+"inauthentic content" của YouTube (video làm hàng loạt từ trend, không có góc riêng, không được kiếm
+tiền). Mỗi tuần khoảng 1 video theo trend, còn lại là chủ đề bền (`yt-plan`). Sau khi đăng ghi kết quả:
 `trends.py log "chủ đề" --status published --video-id ID`.
 
 ## Trước khi quay
@@ -106,7 +110,7 @@ Sau bước 4, đọc `yt-shorts/SKILL.md`, chọn đoạn từ `raw.vi.srt` (ti
 `make_shorts.py raw.mp4 --spans ... --srt raw.vi.srt --out work/<slug>/shorts`. Mỗi Short đăng
 riêng bằng `yt-upload` (video dọc ≤ 3 phút YouTube tự coi là Short), mỗi cái vẫn qua Dừng 3.
 
-## Ba lần dừng (và Dừng 0 khi chọn đề tài), không hơn
+## Ba lần dừng, không hơn
 
 Ngoài ba chỗ ⏸, cứ làm tiếp, không hỏi xác nhận từng bước. Chỉ dừng thêm khi:
 - một tool báo lỗi mà sửa tham số không hết,

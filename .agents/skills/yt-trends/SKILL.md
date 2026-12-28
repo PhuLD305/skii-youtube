@@ -4,8 +4,9 @@ description: >-
   Tự động bắt xu hướng ở Việt Nam và chọn đề tài video: quét Google Trends, báo (VnExpress, Thanh
   Niên, Dân trí, Tuổi Trẻ), video vượt trội của đối thủ, rồi chấm điểm từng chủ đề theo nhu cầu thật
   (câu hỏi người xem gõ, view video tuần này), khoảng trống, độ hợp kênh và rủi ro; viết brief bắt
-  buộc có góc nhìn riêng. Dùng cho "tuần này làm gì", "xu hướng hôm nay", "đang hot gì", "tìm đề tài",
-  "bắt trend", "ý tưởng video". Lên lịch nhiều video: yt-plan. Tìm video viral cả ngách: yt-viral.
+  buộc có góc nhìn riêng. Dùng cho "tuần này làm gì", "tuần này nên làm video về chủ đề gì", "xu hướng
+  hôm nay", "đang hot gì", "chủ đề đang hot", "tìm đề tài", "bắt trend", "ý tưởng video". Chọn ngách
+  cho kênh mới: yt-market. Lên lịch nhiều video: yt-plan. Tìm video viral cả ngách: yt-viral.
 ---
 # yt-trends
 

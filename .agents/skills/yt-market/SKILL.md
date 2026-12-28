@@ -2,8 +2,9 @@
 name: yt-market
 description: >-
   Chọn thị trường và tuyến nội dung (ngách) cho kênh MỚI bằng dữ liệu định lượng. Dùng khi "chọn
-  ngách", "nên làm chủ đề gì", "thị trường nào còn cơ hội", kênh dưới 10 video. Lên lịch các video cụ
-  thể: yt-plan. / Pick a niche for a new channel.
+  ngách", "nên chọn ngách nào", "thị trường nào còn cơ hội", kênh dưới 10 video. Đề tài cho video tuần
+  này, xu hướng đang hot: yt-trends. Lên lịch các video cụ thể: yt-plan. / Pick a niche for a new
+  channel.
 ---
 
 # yt-market — Chọn Vùng Biển & Đàn Cá
