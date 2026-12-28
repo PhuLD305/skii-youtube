@@ -28,13 +28,40 @@ Bộ **38 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và ch�
 
 ## Cài đặt trên máy khác
 
+**Cách 1 — dùng luôn repo này làm project làm video:**
 ```bash
-git clone <REPO_URL> youtube-skills
-mkdir -p .agents/skills
-cp -r youtube-skills/.agents/skills/* .agents/skills/
+git clone https://github.com/PhuLD305/skii-youtube.git kenh-youtube
+cd kenh-youtube
 ```
 
-*(Tùy chọn: điền `voice.md` và `channel.md` ở thư mục gốc project; mọi skill viết nội dung đọc hai file này trước).*
+**Cách 2 — thêm vào một project đã có:**
+```bash
+git clone https://github.com/PhuLD305/skii-youtube.git /tmp/yt-skills
+cd /duong/dan/project
+mkdir -p .agents/skills .kiro/steering tests
+cp -r /tmp/yt-skills/.agents/skills/* .agents/skills/
+cp /tmp/yt-skills/AGENTS.md /tmp/yt-skills/CLAUDE.md .                 # luồng bắt buộc cho agent
+cp /tmp/yt-skills/.kiro/steering/video-workflow.md .kiro/steering/     # Kiro tự nạp luồng
+cp /tmp/yt-skills/tests/* tests/
+cp -n /tmp/yt-skills/channel.md /tmp/yt-skills/voice.md .              # không ghi đè hồ sơ kênh đã có
+grep -qx 'work/' .gitignore 2>/dev/null || echo 'work/' >> .gitignore  # file video không vào git
+```
+
+**Phần mềm cần có (macOS):**
+```bash
+brew install ffmpeg uv          # uv tự cài yt-dlp, Whisper, matplotlib, Pillow... khi tool cần
+python3 tests/route_check.py    # kiểm tra: 54/54 câu mẫu chọn đúng skill
+python3 tests/facts_check.py    # kiểm tra: thông tin dễ thay đổi còn hạn
+```
+
+**Sau khi cài:**
+- Điền `channel.md` và `voice.md` (mọi skill viết nội dung đọc hai file này trước).
+- Đăng video / lấy số liệu: làm một lần phần Setup OAuth trong `.agents/skills/yt-upload/SKILL.md`.
+- Bắt đầu một video: nói với agent "làm video về ...". Agent chạy theo `AGENTS.md`; kiểm duyệt bằng
+  `yt-studio` (`studio.py board <slug>` để xem đang ở bước nào).
+
+Không có trong git (tự tạo khi dùng, nằm trong `work/`, `lessons.md`, `ideas.json`, `~/.config/yt-upload/`,
+`~/.cache/yt-skills/`): file video, token đăng nhập Google, dữ liệu bản đồ và font tải về.
 
 ### 5. Skill chủ đề chuyên sâu (video dựa trên dữ kiện)
 `yt-research` — Nền chung: phân hạng nguồn A/B/C, sổ claims (`claims.py`: mọi số, năm, xếp hạng, trích dẫn phải có nguồn trước khi quay), biểu đồ video có ghi nguồn (`chart.py`, PNG hoặc MP4 động), bản quyền tư liệu, khai báo ảnh AI.
