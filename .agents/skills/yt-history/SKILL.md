@@ -90,6 +90,29 @@ khi đăng, ghi "Ảnh minh họa AI" trên màn hình, không gọi là chân d
 - Bản đồ thời kỳ: vẽ bằng `yt-geography` và tô vùng theo nguồn sử (ghi nguồn ranh giới), không chép
   bản đồ của kênh khác.
 
+### Nguồn video tư liệu (phim)
+
+Dùng được cho kênh kiếm tiền (phạm vi công cộng; vẫn mở trang từng clip xem giấy phép):
+
+| Nguồn | Có gì | Ghi chú |
+|---|---|---|
+| NARA (catalog.archives.gov) | phim quân đội, chính phủ Mỹ: Thế chiến 2, Triều Tiên, Chiến tranh Việt Nam | phim do nhân viên chính phủ liên bang Mỹ quay là phạm vi công cộng; nguồn tốt nhất cho thế kỷ 20 |
+| Internet Archive (archive.org), bộ Prelinger Archives | phim tài liệu, phim giáo dục, thời sự cũ | phần lớn phạm vi công cộng; file do người dùng tải lên có thể có bản quyền |
+| Library of Congress (loc.gov) | phim đầu thế kỷ 20 | nhiều bộ đã hết bảo hộ, kiểm tra mục "Rights" |
+| Wikimedia Commons | video lẻ | giấy phép theo từng file |
+| DVIDS (dvidshub.net) | phim quân đội Mỹ hiện đại | đa số phạm vi công cộng |
+
+Miễn phí xem, **dùng thương mại phải mua license**: British Pathé, Reuters (phim 1896–1970), INA và
+ECPAD (Pháp, nhiều phim Đông Dương), Gallica.
+
+- Tải bản gốc từ kho, không lấy lại từ kênh YouTube "tư liệu" (kể cả khi họ cũng lấy từ NARA).
+- Ghi link gốc + giấy phép từng clip vào `assets.md`. Phim phạm vi công cộng vẫn có thể bị Content
+  ID claim nhầm (có công ty đăng ký lại cùng đoạn phim); có link gốc thì kháng nghị được.
+- Tư liệu chỉ để minh họa; phần chính phải là lời dẫn, phân tích của kênh (chính sách reused
+  content, xem `yt-research`).
+- Trước thế kỷ 20 gần như không có phim: dùng tranh cổ hết bảo hộ, bản đồ `geo.py`, hoặc ảnh AI qua
+  `yt-style` (khai báo AI, không đưa ra như ảnh tư liệu thật).
+
 ## Chủ đề nhạy cảm
 
 - **Lịch sử cận - hiện đại Việt Nam, lãnh thổ, biển đảo**: Luật An ninh mạng 2018 cấm nội dung xuyên
