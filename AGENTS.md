@@ -21,7 +21,12 @@ Chỉ đọc `SKILL.md` của một skill **khi tới bước đó**. Bảng l�
    - **Loại S**: Shorts cắt từ một video dài đã có.
 4. Xác định **video có dựa trên dữ kiện không** (lịch sử, kinh tế, địa lý, khoa học, công nghệ,
    sức khỏe, số liệu). Có thì bắt buộc đi qua `yt-research` + skill chủ đề ở Pha 2.
-5. Tạo `work/<slug>/STATUS.md` từ mẫu ở cuối file này. **Sau mỗi bước, đánh dấu `[x]` và ghi file
+5. Chạy `python3 .agents/skills/yt-studio/studio.py init <slug> --type <A|Q|S> [--factual] --title "..."`.
+   Cuối mỗi pha: `studio.py sense` → mỗi vai `studio.py review` (đọc `yt-studio/roles/<vai>.md`, xem file
+   thật, ghi VERDICT) → `studio.py gate`. Cổng đóng thì sửa rồi duyệt lại; không sang pha sau khi cổng chưa mở.
+   Ba chỗ dừng ⏸ và cổng chọn đề tài là các cổng "người" của studio: `approve --by "<tên người>"` chỉ sau
+   khi người dùng đồng ý; Dừng 3 cần `--word "đăng"`. Chi tiết: `yt-studio/SKILL.md`.
+6. Tạo `work/<slug>/STATUS.md` từ mẫu ở cuối file này. **Sau mỗi bước, đánh dấu `[x]` và ghi file
    ra.** Đây là cách duy nhất để biết video đang ở đâu.
 
 ---
@@ -138,7 +143,7 @@ Mỗi Short đi tiếp Pha 4–5 riêng và qua Dừng 3 riêng.
 5. **Bản đồ và biểu đồ** làm bằng `geo.py` / `chart.py`, không tạo bằng AI. Bản đồ Việt Nam phải có
    Hoàng Sa, Trường Sa, Biển Đông.
 6. **Không ghi đè, không sửa file gốc.** Mọi file của video nằm trong `work/<slug>/` (đã gitignore).
-7. **Cập nhật `STATUS.md` sau mỗi bước.** Bước không có file ra trong `work/<slug>/` coi như chưa làm.
+7. **Cập nhật `STATUS.md` sau mỗi bước; `studio.py board <slug>` là trạng thái duyệt.** Bước không có file ra trong `work/<slug>/` coi như chưa làm.
 8. **Giữ token thấp:** không in cả transcript; lệnh dài (transcribe, encode > 10 phút) chạy nền,
    ghi log ra file, đọc dòng cuối; bản nháp dùng `--fast`.
 9. Mọi giới hạn riêng trong `SKILL.md` của từng skill vẫn giữ nguyên; file này chỉ quy định thứ tự.

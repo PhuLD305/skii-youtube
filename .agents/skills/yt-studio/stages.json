@@ -1,0 +1,115 @@
+{
+ "roles": {
+  "dao-dien":   {"name": "Đạo diễn",              "file": "roles/dao-dien.md"},
+  "bien-kich":  {"name": "Biên kịch",             "file": "roles/bien-kich.md"},
+  "giong-noi":  {"name": "Giám sát giọng nói",    "file": "roles/giong-noi.md"},
+  "hinh-anh":   {"name": "Giám sát hình ảnh",     "file": "roles/hinh-anh.md"},
+  "ban-quyen":  {"name": "Giám sát bản quyền",    "file": "roles/ban-quyen.md"},
+  "cau-chu":    {"name": "Biên tập câu chữ",      "file": "roles/cau-chu.md"}
+ },
+ "types": {
+  "A": ["y-do", "kich-ban", "thiet-ke", "dung", "dong-goi", "phat-hanh", "van-hanh"],
+  "Q": ["y-do", "kich-ban", "thiet-ke", "dung", "dong-goi", "phat-hanh", "van-hanh"],
+  "S": ["y-do", "dung", "dong-goi", "phat-hanh", "van-hanh"]
+ },
+ "stages": {
+  "y-do": {
+   "name": "Ý đồ", "agents_md": "Pha 1 (1.2, 1.3)", "gate": "human",
+   "gate_note": "người dùng chọn đề tài và góc nhìn riêng (điều kiện của bước 1.2)",
+   "artifacts": {"all": ["package.md"], "optional": ["brief.md"]},
+   "roles": ["dao-dien", "cau-chu"],
+   "sensors": [
+    {"id": "brief", "roles": ["dao-dien"], "hard": true, "optional": true, "needs": ["brief.md"],
+     "cmd": "python3 {S}/yt-trends/trends.py brief-check {W}/brief.md"},
+    {"id": "title", "roles": ["cau-chu", "dao-dien"], "needs_state": ["title"],
+     "cmd": "python3 {S}/yt-package/title.py --title {title} --thumb {thumb}"}
+   ]
+  },
+  "kich-ban": {
+   "name": "Kịch bản", "agents_md": "Pha 2 (2.1-2.4, cổng claims)", "gate": "auto",
+   "gate_note": "tự qua khi mọi vai PASS và cảm biến cứng đạt; có lỗi thì quay lại sửa",
+   "artifacts": {"all": ["script.md"], "factual": ["script.claims.json"]},
+   "roles": ["bien-kich", "dao-dien", "cau-chu", "ban-quyen"],
+   "sensors": [
+    {"id": "story", "roles": ["bien-kich", "dao-dien"], "needs": ["script.md"], "needs_state": ["title"],
+     "cmd": "python3 {S}/yt-story/story.py check {W}/script.md --title {title}"},
+    {"id": "claims", "roles": ["bien-kich", "cau-chu"], "hard_if": "factual", "needs": ["script.md"],
+     "cmd": "python3 {S}/yt-research/claims.py check {W}/script.md"},
+    {"id": "pace", "roles": ["cau-chu", "giong-noi"], "needs": ["script.md"],
+     "cmd": "python3 {S}/yt-voice/voice.py pace {W}/script.md"},
+    {"id": "policy", "roles": ["ban-quyen", "cau-chu"], "needs": ["script.md"],
+     "cmd": "python3 {S}/yt-policy/policy.py check {W}"}
+   ]
+  },
+  "thiet-ke": {
+   "name": "Thiết kế hình và tiếng", "agents_md": "Pha 3, tới Dừng 1", "gate": "human",
+   "gate_note": "Dừng 1: duyệt phong cách + ảnh mẫu (A) hoặc tư liệu quay (Q)",
+   "artifacts": {"A": ["prompts.txt|prompts.jsonl", "voice.clean.wav"], "Q": ["raw.mp4"]},
+   "roles": ["hinh-anh", "giong-noi", "ban-quyen"],
+   "sensors": [
+    {"id": "voice", "roles": ["giong-noi"], "type": "A", "needs": ["voice.clean.wav"],
+     "cmd": "python3 {S}/yt-voice/voice.py analyze {W}/voice.clean.wav"},
+    {"id": "prompts", "roles": ["hinh-anh", "ban-quyen"], "type": "A", "hard": true, "internal": "prompts"},
+    {"id": "samples", "roles": ["hinh-anh"], "type": "A", "internal": "images"},
+    {"id": "raw-info", "roles": ["hinh-anh"], "type": "Q", "needs": ["raw.mp4"],
+     "cmd": "python3 {S}/yt-video/video.py info {W}/raw.mp4"},
+    {"id": "raw-voice", "roles": ["giong-noi"], "type": "Q", "needs": ["raw.mp4"],
+     "cmd": "python3 {S}/yt-voice/voice.py analyze {W}/raw.mp4"},
+    {"id": "raw-sheet", "roles": ["hinh-anh"], "type": "Q", "internal": "contact:raw.mp4"},
+    {"id": "assets", "roles": ["ban-quyen"], "hard": true, "internal": "assets"}
+   ]
+  },
+  "dung": {
+   "name": "Dựng", "agents_md": "Pha 3, tới final.mp4", "gate": "auto",
+   "gate_note": "tự qua khi mọi vai PASS và cảm biến cứng đạt",
+   "artifacts": {"all": ["final.mp4"], "A": ["timeline.json"]},
+   "roles": ["dao-dien", "hinh-anh", "giong-noi", "cau-chu", "ban-quyen"],
+   "sensors": [
+    {"id": "timeline", "roles": ["dao-dien"], "type": "A", "hard": true, "needs": ["timeline.json", "voice.clean.wav"],
+     "cmd": "python3 {S}/yt-assemble/assemble.py check {W}/timeline.json --audio {W}/voice.clean.wav"},
+    {"id": "final-info", "roles": ["hinh-anh", "dao-dien"], "needs": ["final.mp4"],
+     "cmd": "python3 {S}/yt-video/video.py info {W}/final.mp4"},
+    {"id": "final-sheet", "roles": ["hinh-anh", "dao-dien"], "internal": "contact:final.mp4"},
+    {"id": "final-audio", "roles": ["giong-noi"], "needs": ["final.mp4"],
+     "cmd": "python3 {S}/yt-voice/voice.py analyze {W}/final.mp4"},
+    {"id": "subs", "roles": ["cau-chu"], "needs_any": ["joined.vi.srt", "voice.clean.vi.srt"],
+     "cmd": "python3 {S}/yt-localize/localize.py check-srt {srt} --lang vi"},
+    {"id": "policy", "roles": ["ban-quyen"], "cmd": "python3 {S}/yt-policy/policy.py check {W}"}
+   ]
+  },
+  "dong-goi": {
+   "name": "Đóng gói", "agents_md": "Pha 4 + cổng chính sách, tới Dừng 2", "gate": "human",
+   "gate_note": "Dừng 2: tiêu đề + thumbnail + mô tả + giờ đăng, một lần",
+   "artifacts": {"all": ["meta.json"]},
+   "roles": ["cau-chu", "hinh-anh", "ban-quyen", "dao-dien"],
+   "sensors": [
+    {"id": "title", "roles": ["cau-chu", "dao-dien"], "needs": ["meta.json"],
+     "cmd": "python3 {S}/yt-package/title.py --title {meta_title} --thumb {thumb}"},
+    {"id": "thumb", "roles": ["hinh-anh", "dao-dien"], "needs_meta": ["thumbnail"],
+     "cmd": "python3 {S}/yt-thumbnail/thumb.py check {thumbnail} --title {meta_title}"},
+    {"id": "policy", "roles": ["ban-quyen", "cau-chu"], "hard": true, "needs": ["meta.json"],
+     "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
+    {"id": "upload-plan", "roles": ["cau-chu"], "hard": true, "needs": ["meta.json", "final.mp4"],
+     "cmd": "python3 {S}/yt-upload/upload.py upload {W}/final.mp4 --meta {W}/meta.json"}
+   ]
+  },
+  "phat-hanh": {
+   "name": "Phát hành", "agents_md": "Pha 5, Dừng 3", "gate": "publish",
+   "gate_note": "Dừng 3: người dùng nói rõ \"đăng\"; chỉ yt-upload --yes sau đó",
+   "artifacts": {"all": ["final.mp4", "meta.json"]},
+   "roles": [],
+   "sensors": [
+    {"id": "policy", "roles": [], "hard": true, "cmd": "python3 {S}/yt-policy/policy.py check {W}"},
+    {"id": "upload-plan", "roles": [], "hard": true, "needs": ["meta.json", "final.mp4"],
+     "cmd": "python3 {S}/yt-upload/upload.py upload {W}/final.mp4 --meta {W}/meta.json"}
+   ]
+  },
+  "van-hanh": {
+   "name": "Vận hành", "agents_md": "Pha 6", "gate": "none",
+   "gate_note": "đo ngày 3/7/28, họp rút kinh nghiệm, ghi luật mới vào lessons.md",
+   "artifacts": {"all": []},
+   "roles": ["dao-dien"],
+   "sensors": []
+  }
+ }
+}

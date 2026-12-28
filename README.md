@@ -1,6 +1,6 @@
 # YouTube Channel Agent Skills
 
-Bộ **37 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
+Bộ **38 Agent Skills** hỗ trợ xây dựng, tối ưu, cắt dựng và chẩn đoán kênh YouTube (tương thích Antigravity / Claude Code / Cursor).
 
 ## Thành phần
 
@@ -63,6 +63,9 @@ cp -r youtube-skills/.agents/skills/* .agents/skills/
 ### 10. Chọn đề tài và kiểm kịch bản
 `yt-trends` — Bắt xu hướng tự động: Google Trends VN, 7 bảng tin RSS, video vượt trội của đối thủ; chấm điểm theo nhu cầu thật (câu hỏi người xem gõ, view tuần này), khoảng trống, độ hợp kênh, rủi ro; viết brief có cổng bắt buộc "góc nhìn riêng"; sổ ý tưởng `ideas.json`; chạy hằng ngày được (launchd).
 `yt-story` — Kiểm kịch bản trước khi quay: chào hỏi thừa, lời hứa của tiêu đề, nhịp hình ảnh, bước ngoặt, vòng lặp mở, câu dài, tường con số; so với video top của đối thủ.
+
+### 11. Kiểm duyệt
+`yt-studio` — Vòng đời video kiểu AI-DLC: 7 giai đoạn, 6 vai duyệt (đạo diễn, biên kịch, giọng nói, hình ảnh, bản quyền, câu chữ), cảm biến tự động trên từng giai đoạn, cổng chỉ mở khi mọi vai PASS, phiếu duyệt gắn vân tay file (file đổi thì duyệt lại), nhật ký kiểm toán, `lessons.md` học qua từng video.
 
 ## Bảo trì
 - `.agents/skills/_lib/ytskills.py` — code dùng chung (tải web khi Python thiếu chứng chỉ SSL, tự cài thư viện qua `uv`, tìm yt-dlp, ffprobe).

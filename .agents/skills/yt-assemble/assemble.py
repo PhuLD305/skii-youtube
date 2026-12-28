@@ -217,12 +217,19 @@ def render_scene(x, base, W, H, fps, dur, cache, fast, dip):
     if dip:
         d = min(dip, dur / 3)
         vf += f",fade=t=in:st=0:d={d:.3f},fade=t=out:st={max(0, dur - d):.3f}:d={d:.3f}"
-    inp = ["-stream_loop", "-1", "-i", f] if is_vid else ["-i", f]
+    # a still image is one frame: loop it, or a "none"/contain scene comes out 1 frame long
+    inp = ["-stream_loop", "-1", "-i", f] if is_vid else (["-loop", "1", "-framerate", str(fps), "-i", f]
+                                                          if x.get("motion", "none") == "none" else ["-i", f])
     cmd = [Y.need("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y"] + inp + [
         "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-frames:v", str(frames), "-r", str(fps), "-an"] + venc(fast) + [out]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"scene {x['n']} ({x['file']}) failed:\n{r.stderr.strip()[-600:]}")
+    got = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                          "stream=nb_read_packets", "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip()
+    if not got.isdigit() or abs(int(got) - frames) > 1:
+        os.remove(out)
+        sys.exit(f"scene {x['n']} ({x['file']}): rendered {got} frames, expected {frames}")
     return out, True
 
 
@@ -297,6 +304,10 @@ def cmd_render(a):
     if r.returncode:
         sys.exit("final mix failed:\n" + r.stderr[-600:])
     info = Y.probe(a.output)
+    vdur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+                                 "-of", "csv=p=0", a.output], capture_output=True, text=True).stdout.strip() or 0)
+    if abs(vdur - total) > 0.5:
+        sys.exit(f"{a.output}: picture is {vdur:.1f}s but narration is {total:.1f}s - do not publish; report this")
     print(f"Wrote {a.output}  [{info['width']}x{info['height']} {a.fps}fps, {info['duration']:.1f}s, "
           f"{os.path.getsize(a.output) / 1e6:.1f} MB; {made} scene(s) rendered, {len(segs) - made} from cache]")
     print("  Watch it through once: check every image matches what is being said at that moment.")

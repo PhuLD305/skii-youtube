@@ -49,3 +49,6 @@
 {"q": "kịch bản này ổn chưa, có bị chán không, kiểm trước khi quay", "expect": "yt-story"}
 {"q": "review kịch bản xem 15 giây đầu và nhịp hình ảnh", "expect": "yt-story"}
 {"q": "kiểm tra kịch bản có giữ chân người xem không", "expect": "yt-story"}
+{"q": "kiểm duyệt video này qua đạo diễn, biên kịch, bản quyền", "expect": "yt-studio"}
+{"q": "video đang ở bước duyệt nào, cho xem board", "expect": "yt-studio"}
+{"q": "duyệt video trước khi đăng với các vai giám sát", "expect": "yt-studio"}
