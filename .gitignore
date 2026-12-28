@@ -12,7 +12,3 @@ __pycache__/
 # Per-video working folders (yt-pipeline)
 work/
 
-# Per-channel learning (yt-studio, yt-trends); remove these lines to share them
-lessons.md
-ideas.json
-learned-sensors.json

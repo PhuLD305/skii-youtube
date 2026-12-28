@@ -60,8 +60,13 @@ python3 tests/facts_check.py    # kiểm tra: thông tin dễ thay đổi còn h
 - Bắt đầu một video: nói với agent "làm video về ...". Agent chạy theo `AGENTS.md`; kiểm duyệt bằng
   `yt-studio` (`studio.py board <slug>` để xem đang ở bước nào).
 
-Không có trong git (tự tạo khi dùng, nằm trong `work/`, `lessons.md`, `ideas.json`, `~/.config/yt-upload/`,
-`~/.cache/yt-skills/`): file video, token đăng nhập Google, dữ liệu bản đồ và font tải về.
+Không có trong git (tự tạo khi dùng, nằm trong `work/`, `~/.config/yt-upload/`, `~/.cache/yt-skills/`):
+file video, token đăng nhập Google, dữ liệu bản đồ và font tải về.
+
+Có trong git để dùng chung giữa các máy (tự tạo ở gốc repo khi dùng): `lessons.md` (bài học của các vai),
+`learned-sensors.json` (cảm biến học được), `ideas.json` (sổ ý tưởng của `yt-trends`). Repo public thì ai
+cũng đọc được các file này, kể cả ý tưởng chưa làm. Commit và push sau khi thêm bài học hoặc ý tưởng, và
+`git pull` trước khi làm trên máy khác để tránh xung đột.
 
 ### 5. Skill chủ đề chuyên sâu (video dựa trên dữ kiện)
 `yt-research` — Nền chung: phân hạng nguồn A/B/C, sổ claims (`claims.py`: mọi số, năm, xếp hạng, trích dẫn phải có nguồn trước khi quay), biểu đồ video có ghi nguồn (`chart.py`, PNG hoặc MP4 động), bản quyền tư liệu, khai báo ảnh AI.
